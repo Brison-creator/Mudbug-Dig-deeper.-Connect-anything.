@@ -8,6 +8,14 @@
   var doc = document;
   var root = doc.documentElement;
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var LIVE = CFG.checkoutLive === true;
+  var FREE = (CFG.freeTrial && +CFG.freeTrial.amount) || 0;
+  /* announcement: { prelaunch, live } picked by the checkout switch; a flat { text, ... } also works */
+  var ANN = (function () {
+    var a = CFG.announcement || {};
+    if (a.prelaunch || a.live) return (LIVE ? a.live : a.prelaunch) || {};
+    return a;
+  })();
   root.classList.add("js");
 
   /* ---------- helpers ---------- */
@@ -53,7 +61,7 @@
   function cur(name) { return page === name ? ' aria-current="page"' : ""; }
 
   function buildTop() {
-    var ann = CFG.announcement || {};
+    var ann = ANN;
     var dismissed = false;
     try { dismissed = sessionStorage.getItem("mb-bar") === ann.text; } catch (e) {}
     var showBar = !!ann.text && !dismissed;
@@ -100,7 +108,7 @@
     }
 
     html +=
-      '<div class="mnav" id="mnav" hidden>' +
+      '<nav class="mnav" id="mnav" aria-label="Main" hidden>' +
         '<div class="mnav-label">Tools</div>' +
         TOOLS.map(function (t) {
           return '<a class="row" href="./#tool-' + esc(t.id) + '"><b>' + esc(t.name) + "</b><span>" + esc(t.fn) + "</span></a>";
@@ -112,7 +120,7 @@
         '<a class="row" href="' + esc(c) + '"' + ext(c) + "><b>Contact</b></a>" +
         '<a class="row" href="' + esc(LINKS.nohm || "https://nohm.app") + '" target="_blank" rel="noopener"><b>NOHM</b><span>Mudbug is a product of NOHM</span></a>' +
         '<a class="btn btn-block" href="pricing.html#buy">Get started</a>' +
-      "</div>";
+      "</nav>";
 
     var mount = $("#top");
     if (mount) mount.outerHTML = html;
@@ -174,6 +182,7 @@
       });
       item.addEventListener("focusout", function (e) { if (!item.contains(e.relatedTarget)) set(false); });
       item.addEventListener("keydown", function (e) { if (e.key === "Escape") { set(false); btn.focus(); } });
+      doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") set(false); });
       $$("a", item).forEach(function (a) { a.addEventListener("click", function () { set(false); }); });
     });
 
@@ -181,7 +190,7 @@
     if (bar) {
       $(".bar-x", bar).addEventListener("click", function () {
         root.classList.add("bar-off");
-        try { sessionStorage.setItem("mb-bar", (CFG.announcement || {}).text || ""); } catch (e) {}
+        try { sessionStorage.setItem("mb-bar", ANN.text || ""); } catch (e) {}
       });
     }
 
@@ -192,6 +201,7 @@
         burger.setAttribute("aria-expanded", open ? "true" : "false");
         burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
         doc.body.style.overflow = open ? "hidden" : "";
+        $$("#main, .ftr, #bar").forEach(function (el) { el.inert = open; });
       };
       burger.addEventListener("click", function () { setNav(mnav.hidden); });
       mnav.addEventListener("click", function (e) { if (e.target.closest("a")) setNav(false); });
@@ -255,11 +265,11 @@
     $$("[data-unit]").forEach(function (el) { var t = tool(el.getAttribute("data-unit")); if (t) el.textContent = t.unit; });
     $$("[data-contact]").forEach(function (el) { var c = contactHref(); el.setAttribute("href", c); if (/^https?:/.test(c)) { el.target = "_blank"; el.rel = "noopener"; } });
     $$("[data-free-credit]").forEach(function (el) {
-      if (CFG.freeCredit > 0) el.textContent = el.textContent.replace("{credit}", money(CFG.freeCredit));
+      if (FREE > 0) el.textContent = el.textContent.replace("{credit}", money(FREE));
       else el.hidden = true;
     });
 
-    $$("[data-prelaunch]").forEach(function (el) { el.hidden = CFG.checkoutLive === true; });
+    $$("[data-prelaunch]").forEach(function (el) { el.hidden = LIVE; });
 
     var list = $("[data-price-list]");
     if (list) {
@@ -284,8 +294,11 @@
 
     var packs = $("[data-packs]");
     if (packs) {
-      var live = CFG.checkoutLive === true;
+      var live = LIVE;
       var wait = safeUrl(CFG.waitlistUrl || "");
+      var offBtn = wait
+        ? '<a class="btn btn-line btn-block" href="' + esc(wait.toString()) + '" target="_blank" rel="noopener">Join the waitlist</a>'
+        : '<span class="btn btn-off btn-block">Opens soon</span>';
       var enrich = tool("enrich"), dig = tool("dig");
       var anyLive = false;
       packs.innerHTML = (CFG.packs || []).map(function (p) {
@@ -299,10 +312,8 @@
           u.searchParams.set("utm_source", "mudbug_site");
           u.searchParams.set("utm_content", p.id);
           btn = '<a class="btn btn-block" href="' + esc(u.toString()) + '" rel="noopener">Add ' + money(p.amount) + " " + ARROW + "</a>";
-        } else if (wait) {
-          btn = '<a class="btn btn-line btn-block" href="' + esc(wait.toString()) + '" target="_blank" rel="noopener">Join the waitlist</a>';
         } else {
-          btn = '<span class="btn btn-off btn-block">Opens soon</span>';
+          btn = offBtn;
         }
         var buys = [];
         if (enrich) buys.push("<b>" + Math.floor(p.amount / enrich.price + 1e-9).toLocaleString("en-US") + "</b> companies enriched");
@@ -311,10 +322,26 @@
           '<div class="pcell-top"><h3 class="pcell-name">' + esc(p.label) + "</h3>" + (p.badge ? '<span class="badge">' + esc(p.badge) + "</span>" : "") + "</div>" +
           '<div class="price"><b>' + money(p.amount) + "</b><span>one-time top-up</span></div>" +
           '<p class="pcell-desc">' + esc(p.blurb) + "</p>" +
-          '<p class="pcell-note">Covers about ' + buys.join(" or ") + ".</p>" +
+          '<p class="pcell-note">Covers up to ' + buys.join(" or ") + "." + (p.note ? " " + esc(p.note) : "") + "</p>" +
           btn +
         "</div>";
       }).join("");
+      if (FREE > 0) {
+        var ft = CFG.freeTrial, facct = live ? safeUrl(CFG.accountUrl || "") : null;
+        var fbtn = facct
+          ? '<a class="btn btn-line btn-block" href="' + esc(facct.toString()) + '" rel="noopener">Start free</a>'
+          : (live ? '<span class="btn btn-off btn-block">Added when you first connect</span>' : offBtn);
+        packs.innerHTML =
+          '<div class="pcell">' +
+            '<div class="pcell-top"><h3 class="pcell-name">Free trial</h3><span class="badge badge-good">No card</span></div>' +
+            '<div class="price"><b>' + money(FREE) + "</b><span>once per account</span></div>" +
+            '<p class="pcell-desc">' + esc(ft.blurb || "") + "</p>" +
+            '<p class="pcell-note">' + esc(ft.limits || "") + "</p>" +
+            fbtn +
+          "</div>" + packs.innerHTML;
+      }
+      var cells = packs.children.length;
+      packs.className = "pgrid" + (cells === 3 ? " c3" : cells === 2 ? " c2" : "");
       var notice = $("[data-notice]");
       if (notice) notice.hidden = anyLive;
       $$("[data-when-live]").forEach(function (el) { el.hidden = !anyLive; });
@@ -331,7 +358,7 @@
       }).join("");
       ex.innerHTML = "<h3>" + esc(CFG.example.title) + "</h3><ul>" + rows +
         '<li class="sum"><span>Total</span><span>' + (CFG.currency || "$") + total.toFixed(2) + "</span></li></ul>" +
-        "<p>Worked example at the prices above. Your own totals depend on how many sites can be read.</p>";
+        "<p>" + esc(CFG.example.note || "") + "</p>";
     }
 
     var faq = $("[data-faq]");
@@ -371,12 +398,19 @@
           el.classList.toggle("timed", on && !!timed);
           if (el.hasAttribute("aria-selected")) el.setAttribute("aria-selected", on ? "true" : "false");
           if (el.hasAttribute("aria-expanded")) el.setAttribute("aria-expanded", on ? "true" : "false");
+          if (el.hasAttribute("aria-pressed")) el.setAttribute("aria-pressed", on ? "true" : "false");
         });
       });
       if (opts.onShow) opts.onShow(ids[i]);
     }
-    function tick() { clearTimeout(timer); if (!auto || !visible) return; timer = setTimeout(function () { show(i + 1, true); tick(); }, opts.interval); }
-    function stop() { auto = false; clearTimeout(timer); $$(".timed", scope).forEach(function (el) { el.classList.remove("timed"); }); }
+    var hovering = false;
+    function untime() { $$(".timed", scope).forEach(function (el) { el.classList.remove("timed"); }); }
+    function tick() { clearTimeout(timer); if (!auto || !visible || hovering) return; timer = setTimeout(function () { show(i + 1, true); tick(); }, opts.interval); }
+    function stop() { auto = false; clearTimeout(timer); untime(); if (opts.onStop) opts.onStop(); }
+    /* never move content out from under someone: stop for good on keyboard focus, pause while pointed at */
+    scope.addEventListener("focusin", function () { if (auto) stop(); });
+    scope.addEventListener("pointerenter", function (e) { if (e.pointerType !== "mouse") return; hovering = true; clearTimeout(timer); untime(); });
+    scope.addEventListener("pointerleave", function (e) { if (e.pointerType !== "mouse") return; hovering = false; if (auto && visible) { show(i, true); tick(); } });
     scope.addEventListener("click", function (e) {
       var t = e.target.closest("[" + opts.trigger + "]");
       if (!t || !scope.contains(t)) return;
@@ -384,7 +418,7 @@
       if (n > -1) { stop(); show(n, false); }
     });
     show(0, false);
-    inView(scope, function (v) { visible = v; if (v && auto) { show(i, true); tick(); } else clearTimeout(timer); });
+    inView(scope, function (v) { visible = v; if (v && auto && !hovering) { show(i, true); tick(); } else clearTimeout(timer); });
     return { show: function (id) { var n = ids.indexOf(id); if (n > -1) { stop(); show(n, false); } } };
   }
 
@@ -420,7 +454,7 @@
     var scope = $("#dig-demo");
     if (!scope) return;
     var foot = $("[data-foot]", scope), count = $("[data-count]", scope);
-    var labels = { "1": "Checking robots.txt and how the site responds", "2": "Reading the pages most likely to hold contact details", "3": "Extracting details, each with the page it came from" };
+    var labels = { "1": "Checking robots.txt and how the site responds", "2": "Reading the pages most likely to hold contact details", "3": "Extracting details, with the source page for each contact" };
     switcher(scope, {
       ids: ["1", "2", "3"], attr: "data-step", trigger: "data-step-go", interval: 4200,
       groups: [".step", ".scene"],
@@ -434,8 +468,8 @@
     var prev = $("[data-rail='prev']"), next = $("[data-rail='next']");
     function step() { var c = $(".pcard", rail); return c ? c.getBoundingClientRect().width + 16 : 320; }
     function sync() {
-      if (prev) prev.disabled = rail.scrollLeft < 4;
-      if (next) next.disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 4;
+      if (prev) prev.setAttribute("aria-disabled", String(rail.scrollLeft < 4));
+      if (next) next.setAttribute("aria-disabled", String(rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 4));
     }
     if (prev) prev.addEventListener("click", function () { rail.scrollBy({ left: -step(), behavior: reduced ? "auto" : "smooth" }); });
     if (next) next.addEventListener("click", function () { rail.scrollBy({ left: step(), behavior: reduced ? "auto" : "smooth" }); });
@@ -462,6 +496,20 @@
     var clone = track.cloneNode(true);
     clone.setAttribute("aria-hidden", "true");
     m.appendChild(clone);
+    var label = $(".strip-label");
+    if (label && !reduced) {
+      var b = doc.createElement("button");
+      b.type = "button";
+      b.className = "mq-toggle";
+      b.setAttribute("aria-pressed", "false");
+      b.setAttribute("aria-label", "Pause the scrolling list");
+      b.innerHTML = '<svg viewBox="0 0 10 10" aria-hidden="true"><path class="i-pause" d="M2 1h2v8H2zM6 1h2v8H6z"/><path class="i-play" d="M2.5 1 9 5 2.5 9z"/></svg>';
+      b.addEventListener("click", function () {
+        var off = m.classList.toggle("paused");
+        b.setAttribute("aria-pressed", off ? "true" : "false");
+      });
+      label.appendChild(b);
+    }
   }
 
   /* ---------- go ---------- */

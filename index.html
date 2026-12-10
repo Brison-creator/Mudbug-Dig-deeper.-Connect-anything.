@@ -99,7 +99,7 @@
 
       <article class="card rv">
         <h3 class="h3">Dig into one account</h3>
-        <p>Up to ten pages of a company's site, reduced to one profile, with the source page beside every email and phone number.</p>
+        <p>Up to eight pages of a company's site, reduced to one profile, with the source page beside every email and phone number.</p>
         <div class="win" aria-hidden="true">
           <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-url">mudbug_dig_company</span><span class="pill">read 4 pages</span></div>
           <div class="win-body">
@@ -109,7 +109,7 @@
               <li><span>jane.doe@acme-roofing.example</span><span class="src">person &middot; /contact</span></li>
               <li><span>+1 512 555 0100</span><span class="src">/</span></li>
             </ul>
-            <div class="m-sig"><span class="sig">Careers page</span><span class="sig">Runs paid ads</span><span class="sig">Customer stories</span><span class="sig no">No live chat seen</span><span class="sig no">Not selling online</span></div>
+            <div class="m-sig"><span class="sig">Careers page</span><span class="sig">Runs paid ads</span><span class="sig">Customer stories</span><span class="sig no">No live chat seen</span><span class="sig no">No online store seen</span></div>
           </div>
         </div>
       </article>
@@ -126,7 +126,7 @@
               <li><b>Google Tag Manager</b><span class="cat">analytics</span><span class="src">page source contains googletagmanager.com/gtm.js</span></li>
               <li><b>Cloudflare</b><span class="cat">hosting</span><span class="src">response header cf-ray</span></li>
             </ul>
-            <div class="m-sig"><span class="sig">linkedin.com/company/acme-roofing</span><span class="sig">facebook.com/acmeroofing</span></div>
+            <div class="m-sig"><span class="sig">LinkedIn profile</span><span class="sig">Facebook page</span></div>
           </div>
         </div>
       </article>
@@ -159,7 +159,7 @@
           <button class="tab" type="button" role="tab" aria-selected="false" data-tool="dig" data-go="dig">Dig</button>
           <button class="tab" type="button" role="tab" aria-selected="false" data-tool="tech" data-go="tech">Tech</button>
         </div>
-        <p class="tab-desc" aria-live="polite"></p>
+        <p class="tab-desc"></p>
 
         <div class="acc">
           <div class="acc-item" data-tool="find" id="tool-find">
@@ -181,7 +181,7 @@
           <div class="acc-item" data-tool="dig" id="tool-dig">
             <h3 style="margin:0"><button class="acc-btn" type="button" data-go="dig" aria-expanded="false">Dig company</button></h3>
             <div class="acc-panel"><div>
-              <p>A full account profile from up to ten pages: emails marked role or person, phone numbers, postal addresses, technologies with evidence, buying signals, and an excerpt of every page read.</p>
+              <p>A full account profile from up to eight pages: emails marked role or person, phone numbers, postal addresses, technologies with evidence, signals such as a careers page or ad pixels, and an excerpt of every page read.</p>
               <span class="fn">mudbug_dig_company</span><br>
               <a class="tlink" href="pricing.html">See the price <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 3 4 4-4 4"/></svg></a>
             </div></div>
@@ -282,21 +282,21 @@
     <div class="rv">
       <p class="eyebrow">Honest outcomes</p>
       <h2 class="h2 h2-sm">A blocked site is not an empty one.</h2>
-      <p class="lead">A lead tool that reports a block page as "no contact details" gives you wrong answers that look right. Every Mudbug result carries a status and a reason, and your assistant is told to pass both on.</p>
+      <p class="lead">A lead tool that reports a block page as "no contact details" gives you wrong answers that look right. Every company Mudbug reads comes back with a status and a reason, and your assistant is told to pass both on.</p>
       <a class="tlink" href="pricing.html">See what you pay for <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 3 4 4-4 4"/></svg></a>
     </div>
     <div class="rv">
-      <h3 class="h3 chart-title">Six statuses, on every result</h3>
+      <h3 class="h3 chart-title">Six statuses, on every site read</h3>
       <p class="chart-sub">What your assistant is told about each company.</p>
       <ul class="statuses">
-        <li class="hl"><code>ok</code><span>The site was read.</span><span class="val">billed</span></li>
+        <li class="hl"><code>ok</code><span>The site was read.</span><span class="val">billable</span></li>
         <li><code>blocked</code><span>The site refuses automated access.</span><span class="val">free</span></li>
         <li><code>captcha</code><span>A human check is in the way. Mudbug does not solve CAPTCHAs.</span><span class="val">free</span></li>
         <li><code>needs_login</code><span>The content sits behind a sign-in.</span><span class="val">free</span></li>
         <li><code>empty_spa</code><span>The page renders no readable text.</span><span class="val">free</span></li>
         <li><code>error</code><span>Unreachable, not a website, or disallowed by robots.txt.</span><span class="val">free</span></li>
       </ul>
-      <p class="chart-src">status + reason, returned by all four tools</p>
+      <p class="chart-src">status + reason, returned by every tool that reads a site</p>
     </div>
   </div>
 </section>
@@ -306,15 +306,15 @@
   <div class="wrap sec">
     <div class="head rv">
       <h2 class="h2">Read the site. Report what is there.</h2>
-      <p class="lead">Every dig follows the same three steps, and stops when a site says no.</p>
+      <p class="lead">Every dig follows the same three steps, and says so when a site says no.</p>
     </div>
     <div class="stage rv" id="dig-demo">
       <canvas class="dither" data-tone="dark" data-seed="41" data-density="1.1" aria-hidden="true"></canvas>
       <div class="win">
         <div class="steps">
-          <button class="step" type="button" data-step="1" data-step-go="1"><i>1</i><span>Preflight</span></button>
-          <button class="step" type="button" data-step="2" data-step-go="2"><i>2</i><span>Read</span></button>
-          <button class="step" type="button" data-step="3" data-step-go="3"><i>3</i><span>Extract</span></button>
+          <button class="step" type="button" aria-pressed="false" data-step="1" data-step-go="1"><i>1</i><span>Preflight</span></button>
+          <button class="step" type="button" aria-pressed="false" data-step="2" data-step-go="2"><i>2</i><span>Read</span></button>
+          <button class="step" type="button" aria-pressed="false" data-step="3" data-step-go="3"><i>3</i><span>Extract</span></button>
         </div>
         <div class="urlbar"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="6" cy="6" r="4.5"/><path d="M1.5 6h9M6 1.5c1.6 1.4 1.6 7.6 0 9M6 1.5c-1.6 1.4-1.6 7.6 0 9"/></svg>acme-roofing.example</div>
         <div class="scene-box">
@@ -323,7 +323,7 @@
               <div><div class="k">robots.txt</div><div class="v">Allowed for this path</div></div>
               <div><div class="k">Response</div><div class="v">200 OK, readable HTML</div></div>
               <div><div class="k">Protection</div><div class="v">No block page or CAPTCHA</div></div>
-              <div><div class="k">Plan</div><div class="v">Plain fetch; browser only if the page needs JavaScript</div></div>
+              <div><div class="k">Plan</div><div class="v">Plain fetch first; a real browser if the page needs JavaScript or turns the plain request away</div></div>
             </div>
           </div>
           <div class="scene" data-step="2">
@@ -339,10 +339,10 @@
               <li><span>sales@acme-roofing.example</span><span class="src">/</span></li>
               <li><span>jane.doe@acme-roofing.example</span><span class="src">/contact</span></li>
               <li><span>+1 512 555 0100</span><span class="src">/</span></li>
-              <li><span>100 Congress Ave, Austin, TX</span><span class="src">structured data</span></li>
+              <li><span>100 Example St, Austin, TX</span><span class="src">structured data</span></li>
               <li><span>WordPress</span><span class="src">generator tag</span></li>
               <li><span>Meta Pixel</span><span class="src">fbq('init'</span></li>
-              <li><span>LinkedIn profile</span><span class="src">footer link</span></li>
+              <li><span>LinkedIn profile</span><span class="src">linkedin.com</span></li>
               <li><span>Careers page</span><span class="src">/careers</span></li>
             </ul>
           </div>
@@ -418,7 +418,8 @@
   <div class="wrap sec psum">
     <div class="rv">
       <h2 class="h2">Pay for what Mudbug reads.</h2>
-      <p class="note">No subscription and no seat fee. Add funds, and each result draws from your balance at the listed price.</p>
+      <p class="note">No subscription and no seat fee. Add funds, and each usable result draws from your balance at the listed price.</p>
+      <p class="note" style="margin-top:10px" data-free-credit>New accounts get {credit} of free funds once, with no card.</p>
       <div class="actions">
         <a class="btn" href="pricing.html#buy">Get started</a>
         <a class="tlink" href="pricing.html">See full pricing <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 3 4 4-4 4"/></svg></a>
@@ -441,15 +442,15 @@
     </div>
     <div class="faq-item">
       <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-2"><span>Where does the data come from?</span><span class="pm" aria-hidden="true"></span></button>
-      <div class="faq-a" id="faq-2"><div><p>From the public web, at the moment you ask. Mudbug runs a live search, then reads each company's own website. There is no purchased contact database behind it, and nothing is inferred.</p></div></div>
+      <div class="faq-a" id="faq-2"><div><p>From the public web, at the moment you ask. Mudbug runs a live search, then reads each company's own website. There is no purchased contact database behind it, and no contact detail is guessed.</p></div></div>
     </div>
     <div class="faq-item">
       <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-3"><span>How is this different from a contact database?</span><span class="pm" aria-hidden="true"></span></button>
-      <div class="faq-a" id="faq-3"><div><p>A database sells you records collected earlier. Mudbug reads the company's site now and shows where each detail came from. It will not have a direct dial for every employee, and it tells you when it could not read a site.</p></div></div>
+      <div class="faq-a" id="faq-3"><div><p>A database sells you records collected earlier. Mudbug reads the company's site now and, in a full profile, shows the page each email and phone number came from. Expect role addresses such as info@ or sales@ more often than direct dials. Emails are not checked for deliverability, and Mudbug tells you when it could not read a site.</p></div></div>
     </div>
     <div class="faq-item">
       <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-4"><span>What does Mudbug not do?</span><span class="pm" aria-hidden="true"></span></button>
-      <div class="faq-a" id="faq-4"><div><p>It does not log in to websites, solve CAPTCHAs, submit forms, send messages or automate social media. If a site refuses automated access, Mudbug says so and stops.</p></div></div>
+      <div class="faq-a" id="faq-4"><div><p>It does not log in to websites, solve CAPTCHAs, submit forms, send messages or automate social media. If a site still refuses after one attempt in a real browser, Mudbug says so and stops.</p></div></div>
     </div>
     <div class="faq-item" data-prelaunch>
       <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-5"><span>Can I use the hosted service today?</span><span class="pm" aria-hidden="true"></span></button>

@@ -27,7 +27,7 @@
   <canvas class="dither" data-seed="61" aria-hidden="true"></canvas>
   <div class="wrap">
     <h1 class="h1">Pay for what<br><span class="accent">Mudbug reads.</span></h1>
-    <p class="lead">One price per result, drawn from a prepaid balance. No subscription, no seat fee, and a site that cannot be read costs you nothing.</p>
+    <p class="lead">One price per usable result, drawn from a prepaid balance. No subscription, no seat fee, and a site that cannot be read costs you nothing.</p>
     <div class="actions">
       <a class="cta" href="#buy"><span>Add funds</span></a>
       <a class="tlink" href="#example">See a worked example <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 3 4 4-4 4"/></svg></a>
@@ -38,7 +38,7 @@
 <!-- Per-tool prices -->
 <section class="band" id="tools">
   <div class="wrap">
-    <div class="sub-h"><h2 class="h3">The four tools</h2><p>Each price is for one readable result.</p></div>
+    <div class="sub-h"><h2 class="h3">The four tools</h2><p>You are charged only for results that came back usable.</p></div>
   </div>
   <div class="wrap grid-wrap">
     <div class="pgrid" data-tool-grid></div>
@@ -52,7 +52,7 @@
     <div class="rv">
       <p class="eyebrow" style="margin-bottom:22px">What a list costs</p>
       <h2 class="h2 h2-sm">You can see the bill before you start.</h2>
-      <p class="lead" style="margin-top:24px">A typical run is one search, one batch to enrich what it found, and a full profile of the handful worth a call. Sites that block Mudbug show up in the result with the reason, and on the bill as zero.</p>
+      <p class="lead" style="margin-top:24px">A typical run is one search, one batch to enrich what it found, and a full profile of the handful worth a call. Sites that block Mudbug, and sites with no email or phone to give you, show up in the result with the reason and on the bill as zero.</p>
     </div>
     <div class="receipt rv" data-example></div>
   </div>
@@ -61,7 +61,7 @@
 <!-- Buy -->
 <section class="band" id="buy">
   <div class="wrap">
-    <div class="sub-h"><h2 class="h3">Add funds</h2><p>One-time top-ups. Your balance is spent only when a tool returns a readable result.</p></div>
+    <div class="sub-h"><h2 class="h3">Add funds</h2><p>One-time top-ups, or start on free funds. No subscription.</p></div>
   </div>
   <div class="wrap grid-wrap">
     <div class="notice-box band" data-notice><p class="notice"><b>Checkout opens with the hosted service.</b> Mudbug's hosted service is being prepared for launch, so the buttons below do not take payment yet. Prices are published so you know what to expect.</p></div>
@@ -84,21 +84,22 @@
         <h3 class="path-title">Pay as you go</h3>
         <p class="pcell-desc">For individuals and small teams. Top up when you need to and stop whenever you like.</p>
         <ul class="ticks">
-          <li>All four tools</li>
-          <li>One balance for everything</li>
+          <li>All four tools, one balance</li>
+          <li data-free-credit>{credit} of free funds to start, once</li>
           <li>Unreadable sites are free</li>
           <li>No subscription and no seat fee</li>
+          <li>A daily spending cap you control</li>
         </ul>
         <a class="btn" href="#buy">Add funds</a>
       </div>
       <div class="pcell">
-        <h3 class="path-title">Teams and agencies</h3>
-        <p class="pcell-desc">For heavier use across several people or clients. Tell us what you run and we will set it up with you.</p>
+        <h3 class="path-title">Volume</h3>
+        <p class="pcell-desc">For teams and agencies that expect to spend $500 a month or more. Tell us what you run and we will set it up with you.</p>
         <ul class="ticks">
-          <li>Higher limits, set to your workload</li>
-          <li>Invoicing instead of card top-ups</li>
-          <li>One account for the whole team</li>
-          <li>A direct line for support</li>
+          <li>Funds added by invoice instead of card</li>
+          <li>Higher limits and daily cap, set to your workload</li>
+          <li>One invoice for your accounts team</li>
+          <li>The same prices as everyone else</li>
         </ul>
         <a class="btn btn-line" href="https://nohm.app" data-contact>Talk to us</a>
       </div>
@@ -109,21 +110,21 @@
 <!-- Included -->
 <section class="band incl" id="included">
   <div class="wrap">
-    <div class="sub-h"><h2 class="h3">In every result</h2><p>The same rules apply to all four tools.</p></div>
+    <div class="sub-h"><h2 class="h3">In every result</h2><p>The same rules apply whenever Mudbug reads a site.</p></div>
   </div>
   <div class="wrap grid-wrap">
     <div class="pgrid">
-      <div class="pcell"><h3 class="h3-sm">A status and a reason</h3><p>Every company comes back as ok, blocked, captcha, needs_login, empty_spa or error, with one line saying why.</p></div>
+      <div class="pcell"><h3 class="h3-sm">A status and a reason</h3><p>Every company Mudbug reads comes back as ok, blocked, captcha, needs_login, empty_spa or error, with one line saying why.</p></div>
       <div class="pcell"><h3 class="h3-sm">Sources for contacts</h3><p>In a full profile, each email address and phone number carries the page it was found on.</p></div>
-      <div class="pcell"><h3 class="h3-sm">Browser rendering when needed</h3><p>Sites that only work with JavaScript are opened in a real browser. It costs the same.</p></div>
-      <div class="pcell"><h3 class="h3-sm">Nothing guessed</h3><p>Results hold what the company publishes. Email addresses are never inferred from name patterns.</p></div>
+      <div class="pcell"><h3 class="h3-sm">A real browser when needed</h3><p>Sites that need JavaScript, or that turn away a plain request, are opened once in a real browser. It costs the same.</p></div>
+      <div class="pcell"><h3 class="h3-sm">What was charged, and why</h3><p>Each response says what was charged, what was free and what is left in your balance.</p></div>
     </div>
   </div>
 </section>
 
 <!-- FAQ -->
 <section class="band faq" id="faq">
-  <div class="wrap faq-head"><h2 class="h2">Pricing questions.</h2></div>
+  <div class="wrap faq-head"><h2 class="h2">Pricing questions.</h2><p class="lead" style="margin-top:20px;max-width:560px" data-prelaunch>These are the terms the hosted service will open with.</p></div>
   <div class="wrap faq-list" data-faq></div>
 </section>
 
@@ -131,7 +132,7 @@
   <canvas class="dither" data-seed="52" aria-hidden="true"></canvas>
   <div class="wrap">
     <h2 class="h1">Pay per lead,<br>not per seat.</h2>
-    <p class="lead">Start with a small top-up and see what a list costs.</p>
+    <p class="lead">Start on free funds and see what a list costs.</p>
     <a class="cta" href="#buy"><span>Add funds</span></a>
   </div>
 </section>
