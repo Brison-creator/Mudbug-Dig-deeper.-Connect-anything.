@@ -106,9 +106,9 @@ window.MUDBUG = {
 
   /* What people can buy. `stripeLink` is the Stripe Payment Link for that amount. */
   packs: [
-    { id: "wallet-25",  amount: 25,  label: "Starter", blurb: "A first list, found and enriched.", stripeLink: "" },
-    { id: "wallet-50",  amount: 50,  label: "Builder", blurb: "Steady prospecting for a month or two.", stripeLink: "" },
-    { id: "wallet-100", amount: 100, label: "Agency",  blurb: "Lists for several clients at once.", stripeLink: "" }
+    { id: "wallet-25",  amount: 25,  label: "Starter", blurb: "A first list, found and enriched.", stripeLink: "https://buy.stripe.com/6oU14n1OgauS5Vs7qm2VG02" },
+    { id: "wallet-50",  amount: 50,  label: "Builder", blurb: "Steady prospecting for a month or two.", stripeLink: "https://buy.stripe.com/fZubJ1fF6auS5Vs4ea2VG03" },
+    { id: "wallet-100", amount: 100, label: "Agency",  blurb: "Lists for several clients at once.", stripeLink: "https://buy.stripe.com/6oUeVd2SkbyWfw26mi2VG04" }
   ],
 
   /* A worked example shown on the pricing page. Quantities only; totals are computed from the prices above. */

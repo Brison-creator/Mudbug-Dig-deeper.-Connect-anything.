@@ -18,22 +18,47 @@ This is a plain static site: HTML, one stylesheet, two small scripts. There is n
 | `assets/js/site.js` | Navigation, animations, and the code that turns `config.js` into the pricing sections |
 | `assets/css/site.css` | All styling |
 
+## Current prices
+
+| What | Price | Charged when |
+| --- | --- | --- |
+| Find businesses | $0.05 per search | The search returns at least one company |
+| Batch enrich | $0.03 per company | The site was read and the row has an email or a phone number |
+| Dig company | $0.15 per profile | Three or more pages were read ($0.03 if only one or two) |
+| Check tech and socials | $0.01 per website | The homepage was read |
+| Blocked, CAPTCHA, login wall, error | Free | Never |
+
+Top-ups are one-time payments of $25, $50 and $100. New accounts get $3 of free funds once, with no card. There is no subscription.
+
 ## Changing prices
 
-Open `assets/js/config.js`. Each tool has a `price`, and each top-up has an `amount`. Change the number and save. The home page summary, the pricing grid, the "covers about N companies" lines and the worked example are all calculated from those numbers, so they cannot drift apart.
+Open `assets/js/config.js`. Each tool has a `price`, and each top-up has an `amount`. Change the number and save. The home page summary, the pricing grid, the "covers up to N companies" lines and the worked example are all calculated from those numbers, so they cannot drift apart. If you change a top-up amount, make a matching Payment Link in Stripe and paste it in.
 
 ## Turning payments on
 
 The pay buttons are **off** by default (`checkoutLive: false`). While off, they read "Opens soon" and take no money, and the pricing page shows a notice saying checkout opens with the hosted service. Keep it that way until the hosted Mudbug service can deliver what people pay for.
 
+The Stripe side is already set up in the NOHM LLC account: one product, "Mudbug wallet top-up", with three one-time prices and one Payment Link each. The three links are already in `assets/js/config.js`.
+
+| Top-up | Payment Link |
+| --- | --- |
+| $25 Starter | `https://buy.stripe.com/6oU14n1OgauS5Vs7qm2VG02` |
+| $50 Builder | `https://buy.stripe.com/fZubJ1fF6auS5Vs4ea2VG03` |
+| $100 Agency | `https://buy.stripe.com/6oUeVd2SkbyWfw26mi2VG04` |
+
 To switch on:
 
-1. In the Stripe Dashboard, create one **Payment Link** per top-up (one-time payment, fixed amount).
-2. On each link, set **After payment** to "Don't show confirmation page" and redirect to `https://<your site>/thanks.html`.
-3. Paste each link (it starts with `https://buy.stripe.com/`) into the matching `stripeLink` in `assets/js/config.js`.
-4. Set `checkoutLive: true`.
+1. In Stripe, open **Settings > Business > Customer emails** and turn on **Successful payments**, so every buyer gets a receipt.
+2. Set `checkoutLive: true` in `assets/js/config.js`.
 
 A button only goes live if its link is an `https` Stripe address; anything else is ignored and the button stays off.
+
+Things to know about the links:
+
+- **They are real.** Anyone who opens a link directly can pay, even while the site buttons are off. To make that impossible before launch, turn each link off in Stripe (**Payment Links >** the link **> Deactivate**) and turn it back on when you launch.
+- **After paying**, the buyer sees Stripe's own confirmation page with a short Mudbug message. To send them to `thanks.html` instead, edit the link in Stripe and set **After payment** to redirect to `https://<your site>/thanks.html`.
+- **Sales tax is not collected** on these links, the same as the other NOHM payment links. Stripe Tax collects nothing until a registration is added in the account. If your accountant says to collect, add the registration and switch on automatic tax on each link.
+- **The card statement** shows the NOHM descriptor followed by `MUDBUG`.
 
 Two things a static site cannot do by itself, which the hosted service has to handle:
 
@@ -54,6 +79,9 @@ Any static host works. On GitHub Pages: repository **Settings > Pages > Deploy f
 
 ## Before launch
 
+- **The hosted service.** The site only publishes prices. Taking payments needs the hosted Mudbug service: sign-in, a balance per account, a Stripe webhook that credits top-ups, and metering per result.
+- **Search provider terms.** Check that the web search provider's terms allow a paid product built on its results, and get it in writing if they are unclear.
+- **Tax, refunds and expiry.** Confirm with an accountant where top-ups are taxable, and settle the refund and expiry wording in the pricing FAQ (`faq` in `config.js`) before the first sale.
 - **Contact address.** `contactEmail` in `config.js` is empty, so "Contact" and "Talk to us" go to nohm.app. Add an address to make them open an email instead.
 - **Privacy and terms.** The footer links to NOHM's privacy and terms pages. Check that they cover Mudbug, or point `links.privacy` and `links.terms` at Mudbug's own.
 - **Waitlist.** To collect interest before launch, put a form link in `waitlistUrl`; the pay buttons then read "Join the waitlist".
