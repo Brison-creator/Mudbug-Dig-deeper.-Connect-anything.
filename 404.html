@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found — Mudbug</title>
+<meta name="robots" content="noindex">
+<style>
+  /* Self-contained on purpose: a 404 can be served from any path, so it cannot rely on relative files. */
+  html, body { height: 100%; margin: 0; }
+  body { display: grid; place-items: center; background: #fff; color: #0a0a0a; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center; padding: 24px; box-sizing: border-box; }
+  svg { width: 52px; height: 56px; margin: 0 auto 28px; display: block; }
+  h1 { font-size: clamp(40px, 9vw, 84px); line-height: 0.95; letter-spacing: -0.05em; font-weight: 600; margin: 0; }
+  h1 span { color: #e0321c; }
+  p { margin: 22px auto 0; max-width: 420px; font-size: 17px; line-height: 27px; color: rgba(0, 0, 0, 0.62); }
+  a { display: inline-block; margin-top: 30px; padding: 13px 22px; background: #0a0a0a; color: #fff; font-size: 14px; font-weight: 500; text-decoration: none; }
+  a:hover, a:focus-visible { background: #e0321c; }
+</style>
+</head>
+<body>
+<main>
+  <svg viewBox="0 0 13 14" shape-rendering="crispEdges" aria-hidden="true"><path fill="#e0321c" d="M0 0h2v1h-2zM11 0h2v1h-2zM0 1h3v1h-3zM10 1h3v1h-3zM0 2h1v1h-1zM2 2h2v1h-2zM9 2h2v1h-2zM12 2h1v1h-1zM1 3h3v1h-3zM9 3h3v1h-3zM2 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM10 4h1v1h-1zM2 5h2v1h-2zM5 5h3v1h-3zM9 5h2v1h-2zM4 6h5v1h-5zM1 7h2v1h-2zM4 7h5v1h-5zM10 7h2v1h-2zM4 8h5v1h-5zM1 9h2v1h-2zM4 9h5v1h-5zM10 9h2v1h-2zM4 10h5v1h-5zM5 11h3v1h-3zM4 12h5v1h-5zM3 13h2v1h-2zM6 13h1v1h-1zM8 13h2v1h-2z"/></svg>
+  <h1>Nothing here.<br><span>Dig elsewhere.</span></h1>
+  <p>That page does not exist. The home page has everything Mudbug does.</p>
+  <a id="home" href="/">Back to Mudbug</a>
+</main>
+<script>
+  // On a GitHub Pages project site the home page lives one folder down.
+  (function () {
+    var seg = location.pathname.split("/")[1];
+    if (/\.github\.io$/.test(location.hostname) && seg) document.getElementById("home").href = "/" + seg + "/";
+  })();
+</script>
+</body>
+</html>

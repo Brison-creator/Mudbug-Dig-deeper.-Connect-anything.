@@ -1,0 +1,483 @@
+/* Mudbug — site behaviour. Plain JavaScript, no dependencies. Settings come from config.js. */
+(function () {
+  "use strict";
+
+  var CFG = window.MUDBUG || {};
+  var LINKS = CFG.links || {};
+  var TOOLS = CFG.tools || [];
+  var doc = document;
+  var root = doc.documentElement;
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  root.classList.add("js");
+
+  /* ---------- helpers ---------- */
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function $(sel, el) { return (el || doc).querySelector(sel); }
+  function $$(sel, el) { return Array.prototype.slice.call((el || doc).querySelectorAll(sel)); }
+  function money(n) {
+    var cur = CFG.currency || "$";
+    if (Math.round(n) === n) return cur + n.toLocaleString("en-US");
+    var cents = Math.round(n * 1000) / 10;
+    return cur + n.toFixed(Math.round(cents) === cents ? 2 : 3);
+  }
+  function tool(id) {
+    for (var i = 0; i < TOOLS.length; i++) if (TOOLS[i].id === id) return TOOLS[i];
+    return null;
+  }
+  function safeUrl(u, hostTest) {
+    try {
+      var p = new URL(u);
+      if (p.protocol !== "https:") return null;
+      if (hostTest && !hostTest.test(p.hostname)) return null;
+      return p;
+    } catch (e) { return null; }
+  }
+  function contactHref() {
+    var m = (CFG.contactEmail || "").trim();
+    if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)) return "mailto:" + m + "?subject=" + encodeURIComponent("Mudbug");
+    return LINKS.nohm || "https://nohm.app";
+  }
+  function ext(href) { return /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : ""; }
+
+  var MARK = '<svg viewBox="0 0 13 14" shape-rendering="crispEdges" aria-hidden="true"><path fill="#e0321c" d="M0 0h2v1h-2zM11 0h2v1h-2zM0 1h3v1h-3zM10 1h3v1h-3zM0 2h1v1h-1zM2 2h2v1h-2zM9 2h2v1h-2zM12 2h1v1h-1zM1 3h3v1h-3zM9 3h3v1h-3zM2 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM10 4h1v1h-1zM2 5h2v1h-2zM5 5h3v1h-3zM9 5h2v1h-2zM4 6h5v1h-5zM1 7h2v1h-2zM4 7h5v1h-5zM10 7h2v1h-2zM4 8h5v1h-5zM1 9h2v1h-2zM4 9h5v1h-5zM10 9h2v1h-2zM4 10h5v1h-5zM5 11h3v1h-3zM4 12h5v1h-5zM3 13h2v1h-2zM6 13h1v1h-1zM8 13h2v1h-2z"/></svg>';
+  var CHEV = '<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg>';
+  var NE = '<svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1.5 6.5 6.5 1.5M2.5 1.5h4v4"/></svg>';
+  var ARROW = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg>';
+
+  /* ---------- header, announcement bar, mobile menu ---------- */
+  var page = (doc.body && doc.body.getAttribute("data-page")) || "";
+  function cur(name) { return page === name ? ' aria-current="page"' : ""; }
+
+  function buildTop() {
+    var ann = CFG.announcement || {};
+    var dismissed = false;
+    try { dismissed = sessionStorage.getItem("mb-bar") === ann.text; } catch (e) {}
+    var showBar = !!ann.text && !dismissed;
+    if (!showBar) root.classList.add("bar-off");
+
+    var toolLinks = TOOLS.map(function (t) {
+      return '<a href="./#tool-' + esc(t.id) + '"><b>' + esc(t.name) + "</b><span>" + esc(t.desc) + "</span></a>";
+    }).join("");
+    var c = contactHref();
+
+    var html =
+      '<a class="skip" href="#main">Skip to content</a>' +
+      '<header class="hdr" id="hdr"><div class="hdr-in">' +
+        '<a class="brand" href="./" aria-label="Mudbug home">' + MARK + "<span>Mudbug</span></a>" +
+        '<nav class="nav" aria-label="Main">' +
+          '<div class="nav-item" data-menu>' +
+            '<button class="nav-pill" type="button" aria-expanded="false" aria-controls="menu-tools">Tools ' + CHEV + "</button>" +
+            '<div class="menu" id="menu-tools">' + toolLinks + "</div>" +
+          "</div>" +
+          '<a class="nav-pill" href="./#how">How it works</a>' +
+          '<a class="nav-pill" href="pricing.html"' + cur("pricing") + ">Pricing</a>" +
+          '<a class="nav-pill" href="./#faq">FAQ</a>' +
+        "</nav>" +
+        '<div class="hdr-right">' +
+          '<a class="hdr-link" href="' + esc(c) + '"' + ext(c) + ">Contact</a>" +
+          '<span class="hdr-sep" aria-hidden="true"></span>' +
+          '<a class="hdr-link" href="' + esc(LINKS.nohm || "https://nohm.app") + '" target="_blank" rel="noopener">A NOHM product</a>' +
+          '<a class="pill-cta" href="pricing.html#buy">Get started</a>' +
+          '<button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">' +
+            '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6.5h14M3 13.5h14"/></svg>' +
+          "</button>" +
+        "</div>" +
+      "</div></header>";
+
+    if (ann.text) {
+      html +=
+        '<div class="bar" id="bar" role="region" aria-label="Announcement">' +
+          '<p><span class="long">' + esc(ann.text) + '</span><span class="short">' + esc(ann.short || ann.text) + "</span></p>" +
+          (ann.cta && ann.href ? '<a class="bar-btn" href="' + esc(ann.href) + '">' + esc(ann.cta) + " &rarr;</a>" : "") +
+          '<button class="bar-x" type="button" aria-label="Dismiss announcement">' +
+            '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12"/></svg>' +
+          "</button>" +
+        "</div>";
+    }
+
+    html +=
+      '<div class="mnav" id="mnav" hidden>' +
+        '<div class="mnav-label">Tools</div>' +
+        TOOLS.map(function (t) {
+          return '<a class="row" href="./#tool-' + esc(t.id) + '"><b>' + esc(t.name) + "</b><span>" + esc(t.fn) + "</span></a>";
+        }).join("") +
+        '<div class="mnav-label">Mudbug</div>' +
+        '<a class="row" href="./#how"><b>How it works</b></a>' +
+        '<a class="row" href="pricing.html"><b>Pricing</b></a>' +
+        '<a class="row" href="./#faq"><b>FAQ</b></a>' +
+        '<a class="row" href="' + esc(c) + '"' + ext(c) + "><b>Contact</b></a>" +
+        '<a class="row" href="' + esc(LINKS.nohm || "https://nohm.app") + '" target="_blank" rel="noopener"><b>NOHM</b><span>Mudbug is a product of NOHM</span></a>' +
+        '<a class="btn btn-block" href="pricing.html#buy">Get started</a>' +
+      "</div>";
+
+    var mount = $("#top");
+    if (mount) mount.outerHTML = html;
+    else doc.body.insertAdjacentHTML("afterbegin", html);
+  }
+
+  function buildFooter() {
+    var mount = $("#footer");
+    if (!mount) return;
+    var c = contactHref();
+    var nohm = esc(LINKS.nohm || "https://nohm.app");
+    function li(label, href, external) {
+      return '<li><a href="' + esc(href) + '"' + (external ? ' target="_blank" rel="noopener"' : "") + ">" + esc(label) + (external ? NE : "") + "</a></li>";
+    }
+    mount.outerHTML =
+      '<footer class="ftr"><div class="ftr-in">' +
+        '<a class="brand" href="./" aria-label="Mudbug home">' + MARK + "<span>Mudbug</span></a>" +
+        '<p class="ftr-tag">Lead research for AI assistants. A product of <a href="' + nohm + '" target="_blank" rel="noopener">NOHM</a>.</p>' +
+        '<div class="ftr-cols">' +
+          '<div class="ftr-col"><h2>Product</h2><ul>' +
+            li("Tools", "./#tools") + li("How it works", "./#how") + li("Honest outcomes", "./#outcomes") +
+            li("Pricing", "pricing.html") + li("FAQ", "./#faq") +
+          "</ul></div>" +
+          '<div class="ftr-col"><h2>Tools</h2><ul>' +
+            TOOLS.map(function (t) { return li(t.name, "./#tool-" + t.id); }).join("") +
+          "</ul></div>" +
+          '<div class="ftr-col"><h2>Company</h2><ul>' +
+            li("NOHM", LINKS.nohm || "https://nohm.app", true) +
+            li("Contact", c, /^https?:/.test(c)) +
+            (LINKS.github ? li("GitHub", LINKS.github, true) : "") +
+          "</ul></div>" +
+        "</div>" +
+        '<div class="ftr-legal">' +
+          "<span>&copy; " + new Date().getFullYear() + " NOHM LLC</span><i>&middot;</i>" +
+          "<span>Mudbug is a product of NOHM</span>" +
+          (LINKS.privacy ? '<i>&middot;</i><a href="' + esc(LINKS.privacy) + '" target="_blank" rel="noopener">Privacy</a>' : "") +
+          (LINKS.terms ? '<i>&middot;</i><a href="' + esc(LINKS.terms) + '" target="_blank" rel="noopener">Terms</a>' : "") +
+        "</div>" +
+      "</div></footer>";
+  }
+
+  function wireTop() {
+    var hdr = $("#hdr");
+    function onScroll() { if (hdr) hdr.classList.toggle("scrolled", window.scrollY > 8); }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    /* dropdown: hover on pointer devices, click and keyboard everywhere */
+    $$("[data-menu]").forEach(function (item) {
+      var btn = $("button", item);
+      var closeT;
+      function set(open) { item.classList.toggle("open", open); btn.setAttribute("aria-expanded", open ? "true" : "false"); }
+      item.addEventListener("mouseenter", function () { clearTimeout(closeT); set(true); });
+      item.addEventListener("mouseleave", function () { closeT = setTimeout(function () { set(false); }, 120); });
+      btn.addEventListener("click", function (e) {
+        /* a mouse click lands just after hover has opened the menu: keep it open. Keyboard and touch toggle. */
+        var hoverOpened = e.detail !== 0 && window.matchMedia && window.matchMedia("(hover: hover)").matches;
+        set(hoverOpened ? true : btn.getAttribute("aria-expanded") !== "true");
+      });
+      item.addEventListener("focusout", function (e) { if (!item.contains(e.relatedTarget)) set(false); });
+      item.addEventListener("keydown", function (e) { if (e.key === "Escape") { set(false); btn.focus(); } });
+      $$("a", item).forEach(function (a) { a.addEventListener("click", function () { set(false); }); });
+    });
+
+    var bar = $("#bar");
+    if (bar) {
+      $(".bar-x", bar).addEventListener("click", function () {
+        root.classList.add("bar-off");
+        try { sessionStorage.setItem("mb-bar", (CFG.announcement || {}).text || ""); } catch (e) {}
+      });
+    }
+
+    var burger = $(".burger"), mnav = $("#mnav");
+    if (burger && mnav) {
+      var setNav = function (open) {
+        mnav.hidden = !open;
+        burger.setAttribute("aria-expanded", open ? "true" : "false");
+        burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        doc.body.style.overflow = open ? "hidden" : "";
+      };
+      burger.addEventListener("click", function () { setNav(mnav.hidden); });
+      mnav.addEventListener("click", function (e) { if (e.target.closest("a")) setNav(false); });
+      doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && !mnav.hidden) { setNav(false); burger.focus(); } });
+      window.addEventListener("resize", function () { if (window.innerWidth > 900 && !mnav.hidden) setNav(false); });
+    }
+  }
+
+  /* ---------- dithered contour texture (drawn, not an image) ---------- */
+  var BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  function rng(seed) {
+    var s = seed >>> 0;
+    return function () { s = (s + 0x6d2b79f5) >>> 0; var t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  function drawDither(cv) {
+    var box = cv.parentElement.getBoundingClientRect();
+    var w = Math.round(box.width), h = Math.round(box.height);
+    if (!w || !h) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = w * dpr; cv.height = h * dpr;
+    var ctx = cv.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    var cell = +cv.getAttribute("data-cell") || 7;
+    var dot = Math.max(2, cell - 2);
+    var tone = cv.getAttribute("data-tone") || "light";
+    var density = +cv.getAttribute("data-density") || 1;
+    ctx.fillStyle = tone === "dark" ? "rgba(0,0,0,0.13)" : tone === "faint" ? "rgba(0,0,0,0.045)" : "rgba(0,0,0,0.085)";
+    var rand = rng(+cv.getAttribute("data-seed") || 7);
+    var n = Math.max(4, Math.round((w * h) / 150000 * density));
+    var pts = [];
+    for (var i = 0; i < n; i++) {
+      pts.push({ x: rand() * w, y: rand() * h, r: 110 + rand() * 190, k: 13 + rand() * 9, p: rand() * 6.28 });
+    }
+    for (var gy = 0; gy * cell < h; gy++) {
+      for (var gx = 0; gx * cell < w; gx++) {
+        var x = gx * cell, y = gy * cell, f = 0;
+        for (var j = 0; j < pts.length; j++) {
+          var p = pts[j], dx = x - p.x, dy = (y - p.y) * 1.25, d = Math.sqrt(dx * dx + dy * dy);
+          if (d > p.r * 2.4) continue;
+          var fall = Math.exp(-(d * d) / (2 * p.r * p.r));
+          f += fall * (0.5 + 0.5 * Math.cos(d / p.k + p.p));
+        }
+        if (f * 17 > BAYER[(gy & 3) * 4 + (gx & 3)] + 2.5) ctx.fillRect(x, y, dot, dot);
+      }
+    }
+  }
+  function initDither() {
+    var all = $$("canvas.dither");
+    if (!all.length) return;
+    var t;
+    function draw() { all.forEach(drawDither); }
+    draw();
+    window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(draw, 150); });
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(draw);
+  }
+
+  /* ---------- pricing, from config ---------- */
+  function renderPricing() {
+    $$("[data-price]").forEach(function (el) { var t = tool(el.getAttribute("data-price")); if (t) el.textContent = money(t.price); });
+    $$("[data-unit]").forEach(function (el) { var t = tool(el.getAttribute("data-unit")); if (t) el.textContent = t.unit; });
+    $$("[data-contact]").forEach(function (el) { var c = contactHref(); el.setAttribute("href", c); if (/^https?:/.test(c)) { el.target = "_blank"; el.rel = "noopener"; } });
+    $$("[data-free-credit]").forEach(function (el) {
+      if (CFG.freeCredit > 0) el.textContent = el.textContent.replace("{credit}", money(CFG.freeCredit));
+      else el.hidden = true;
+    });
+
+    $$("[data-prelaunch]").forEach(function (el) { el.hidden = CFG.checkoutLive === true; });
+
+    var list = $("[data-price-list]");
+    if (list) {
+      list.innerHTML = TOOLS.map(function (t) {
+        return "<li><span>" + esc(t.name) + '</span><span class="amt">' + money(t.price) + "<small>" + esc(t.short || t.unit) + "</small></span></li>";
+      }).join("") + '<li><span>Sites that cannot be read</span><span class="amt free">Free</span></li>';
+    }
+
+    var grid = $("[data-tool-grid]");
+    if (grid) {
+      grid.innerHTML = TOOLS.map(function (t) {
+        return '<div class="pcell">' +
+          '<div class="pcell-top"><h3 class="pcell-name">' + esc(t.name) + "</h3></div>" +
+          '<div class="pcell-fn">' + esc(t.fn) + "</div>" +
+          '<div class="price"><b>' + money(t.price) + "</b><span>" + esc(t.unit) + "</span></div>" +
+          '<p class="pcell-desc">' + esc(t.desc) + "</p>" +
+          '<div class="cellchips">' + (t.chips || []).map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + "</div>" +
+          '<p class="pcell-note"><b>' + esc(t.note) + "</b></p>" +
+        "</div>";
+      }).join("");
+    }
+
+    var packs = $("[data-packs]");
+    if (packs) {
+      var live = CFG.checkoutLive === true;
+      var wait = safeUrl(CFG.waitlistUrl || "");
+      var enrich = tool("enrich"), dig = tool("dig");
+      var anyLive = false;
+      packs.innerHTML = (CFG.packs || []).map(function (p) {
+        var acct = live ? safeUrl(CFG.accountUrl || "") : null;
+        var u = acct || (live ? safeUrl(p.stripeLink || "", /(^|\.)stripe\.com$/) : null);
+        if (live && !acct && p.stripeLink && !u && window.console) console.warn("Mudbug: stripeLink for " + p.id + " is not a Stripe https link; button left off.");
+        var btn;
+        if (u) {
+          anyLive = true;
+          if (acct) u.searchParams.set("amount", String(p.amount));
+          u.searchParams.set("utm_source", "mudbug_site");
+          u.searchParams.set("utm_content", p.id);
+          btn = '<a class="btn btn-block" href="' + esc(u.toString()) + '" rel="noopener">Add ' + money(p.amount) + " " + ARROW + "</a>";
+        } else if (wait) {
+          btn = '<a class="btn btn-line btn-block" href="' + esc(wait.toString()) + '" target="_blank" rel="noopener">Join the waitlist</a>';
+        } else {
+          btn = '<span class="btn btn-off btn-block">Opens soon</span>';
+        }
+        var buys = [];
+        if (enrich) buys.push("<b>" + Math.floor(p.amount / enrich.price + 1e-9).toLocaleString("en-US") + "</b> companies enriched");
+        if (dig) buys.push("<b>" + Math.floor(p.amount / dig.price + 1e-9).toLocaleString("en-US") + "</b> full profiles");
+        return '<div class="pcell">' +
+          '<div class="pcell-top"><h3 class="pcell-name">' + esc(p.label) + "</h3>" + (p.badge ? '<span class="badge">' + esc(p.badge) + "</span>" : "") + "</div>" +
+          '<div class="price"><b>' + money(p.amount) + "</b><span>one-time top-up</span></div>" +
+          '<p class="pcell-desc">' + esc(p.blurb) + "</p>" +
+          '<p class="pcell-note">Covers about ' + buys.join(" or ") + ".</p>" +
+          btn +
+        "</div>";
+      }).join("");
+      var notice = $("[data-notice]");
+      if (notice) notice.hidden = anyLive;
+      $$("[data-when-live]").forEach(function (el) { el.hidden = !anyLive; });
+    }
+
+    var ex = $("[data-example]");
+    if (ex && CFG.example) {
+      var total = 0;
+      var rows = (CFG.example.lines || []).map(function (l) {
+        if (l.free) return "<li><span>" + esc(l.label) + '</span><span class="z">' + (CFG.currency || "$") + "0.00</span></li>";
+        var t = tool(l.tool); if (!t) return "";
+        var sub = Math.round(t.price * l.qty * 1000) / 1000; total += sub;
+        return "<li><span>" + esc(l.label) + " &times; " + money(t.price) + "</span><span>" + (CFG.currency || "$") + sub.toFixed(2) + "</span></li>";
+      }).join("");
+      ex.innerHTML = "<h3>" + esc(CFG.example.title) + "</h3><ul>" + rows +
+        '<li class="sum"><span>Total</span><span>' + (CFG.currency || "$") + total.toFixed(2) + "</span></li></ul>" +
+        "<p>Worked example at the prices above. Your own totals depend on how many sites can be read.</p>";
+    }
+
+    var faq = $("[data-faq]");
+    if (faq && CFG.faq) {
+      faq.innerHTML = CFG.faq.map(function (f, i) {
+        return '<div class="faq-item"><button class="faq-q" type="button" aria-expanded="false" aria-controls="pfaq-' + i + '"><span>' + esc(f.q) +
+          '</span><span class="pm" aria-hidden="true"></span></button><div class="faq-a" id="pfaq-' + i + '"><div><p>' + esc(f.a) + "</p></div></div></div>";
+      }).join("");
+    }
+  }
+
+  /* ---------- interactions ---------- */
+  function initFaq() {
+    $$(".faq-q").forEach(function (btn) {
+      var panel = btn.nextElementSibling;
+      function sync() { var open = btn.getAttribute("aria-expanded") === "true"; if (panel) { if (open) panel.removeAttribute("inert"); else panel.setAttribute("inert", ""); } }
+      sync();
+      btn.addEventListener("click", function () { btn.setAttribute("aria-expanded", btn.getAttribute("aria-expanded") === "true" ? "false" : "true"); sync(); });
+    });
+  }
+
+  function inView(el, cb) {
+    if (!("IntersectionObserver" in window)) { cb(true); return; }
+    new IntersectionObserver(function (es) { es.forEach(function (e) { cb(e.isIntersecting); }); }, { threshold: 0.25 }).observe(el);
+  }
+
+  /* generic "one of N" switcher with optional auto-advance */
+  function switcher(scope, opts) {
+    if (!scope) return;
+    var ids = opts.ids, i = 0, timer = null, auto = !reduced && opts.interval > 0, visible = false;
+    function show(n, timed) {
+      i = (n + ids.length) % ids.length;
+      opts.groups.forEach(function (sel) {
+        $$(sel, scope).forEach(function (el) {
+          var on = el.getAttribute(opts.attr) === ids[i];
+          el.classList.toggle("on", on);
+          el.classList.toggle("timed", on && !!timed);
+          if (el.hasAttribute("aria-selected")) el.setAttribute("aria-selected", on ? "true" : "false");
+          if (el.hasAttribute("aria-expanded")) el.setAttribute("aria-expanded", on ? "true" : "false");
+        });
+      });
+      if (opts.onShow) opts.onShow(ids[i]);
+    }
+    function tick() { clearTimeout(timer); if (!auto || !visible) return; timer = setTimeout(function () { show(i + 1, true); tick(); }, opts.interval); }
+    function stop() { auto = false; clearTimeout(timer); $$(".timed", scope).forEach(function (el) { el.classList.remove("timed"); }); }
+    scope.addEventListener("click", function (e) {
+      var t = e.target.closest("[" + opts.trigger + "]");
+      if (!t || !scope.contains(t)) return;
+      var n = ids.indexOf(t.getAttribute(opts.trigger));
+      if (n > -1) { stop(); show(n, false); }
+    });
+    show(0, false);
+    inView(scope, function (v) { visible = v; if (v && auto) { show(i, true); tick(); } else clearTimeout(timer); });
+    return { show: function (id) { var n = ids.indexOf(id); if (n > -1) { stop(); show(n, false); } } };
+  }
+
+  function initTools() {
+    var scope = $("#tools");
+    if (!scope) return;
+    var ids = $$(".acc-item", scope).map(function (el) { return el.getAttribute("data-tool"); });
+    var desc = $(".tab-desc", scope);
+    var sw = switcher(scope, {
+      ids: ids, attr: "data-tool", trigger: "data-go", interval: 7000,
+      groups: [".acc-item", ".chat", ".tab"],
+      onShow: function (id) {
+        $$(".acc-item", scope).forEach(function (it) {
+          var on = it.getAttribute("data-tool") === id, b = $(".acc-btn", it), p = $(".acc-panel", it);
+          if (b) b.setAttribute("aria-expanded", on ? "true" : "false");
+          if (p) { if (on) p.removeAttribute("inert"); else p.setAttribute("inert", ""); }
+        });
+        var src = $('.acc-item[data-tool="' + id + '"] .acc-panel p', scope), fn = $('.acc-item[data-tool="' + id + '"] .fn', scope);
+        if (desc && src) desc.innerHTML = esc(src.textContent) + (fn ? "<code>" + esc(fn.textContent) + "</code>" : "");
+      }
+    });
+    function fromHash() {
+      var m = /^#tool-([a-z]+)$/.exec(location.hash);
+      if (!m || ids.indexOf(m[1]) < 0) return;
+      sw.show(m[1]);
+      setTimeout(function () { scope.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" }); }, 60);
+    }
+    window.addEventListener("hashchange", fromHash);
+    fromHash();
+  }
+
+  function initSteps() {
+    var scope = $("#dig-demo");
+    if (!scope) return;
+    var foot = $("[data-foot]", scope), count = $("[data-count]", scope);
+    var labels = { "1": "Checking robots.txt and how the site responds", "2": "Reading the pages most likely to hold contact details", "3": "Extracting details, each with the page it came from" };
+    switcher(scope, {
+      ids: ["1", "2", "3"], attr: "data-step", trigger: "data-step-go", interval: 4200,
+      groups: [".step", ".scene"],
+      onShow: function (id) { if (foot) foot.textContent = labels[id]; if (count) count.textContent = "step " + id + " of 3"; }
+    });
+  }
+
+  function initRail() {
+    var rail = $(".rail");
+    if (!rail) return;
+    var prev = $("[data-rail='prev']"), next = $("[data-rail='next']");
+    function step() { var c = $(".pcard", rail); return c ? c.getBoundingClientRect().width + 16 : 320; }
+    function sync() {
+      if (prev) prev.disabled = rail.scrollLeft < 4;
+      if (next) next.disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 4;
+    }
+    if (prev) prev.addEventListener("click", function () { rail.scrollBy({ left: -step(), behavior: reduced ? "auto" : "smooth" }); });
+    if (next) next.addEventListener("click", function () { rail.scrollBy({ left: step(), behavior: reduced ? "auto" : "smooth" }); });
+    rail.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    sync();
+  }
+
+  function initReveal() {
+    var els = $$(".rv");
+    if (!els.length) return;
+    if (reduced || !("IntersectionObserver" in window)) { els.forEach(function (el) { el.classList.add("in"); }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  function initMarquee() {
+    var m = $(".marquee");
+    if (!m) return;
+    var track = $(".marquee-track", m);
+    if (!track) return;
+    var clone = track.cloneNode(true);
+    clone.setAttribute("aria-hidden", "true");
+    m.appendChild(clone);
+  }
+
+  /* ---------- go ---------- */
+  buildTop();
+  wireTop();
+  function ready() {
+    buildFooter();
+    renderPricing();
+    initFaq();
+    initTools();
+    initSteps();
+    initRail();
+    initMarquee();
+    initDither();
+    initReveal();
+  }
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", ready);
+  else ready();
+})();

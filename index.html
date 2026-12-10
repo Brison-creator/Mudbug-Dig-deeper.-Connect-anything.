@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mudbug — Dig deeper. Connect anything.</title>
+<meta name="description" content="Mudbug gives Claude, ChatGPT and any MCP client four tools for B2B lead generation and account research: find companies, read their websites, and get contacts, tech stack and social profiles. A product of NOHM.">
+<meta property="og:title" content="Mudbug — Dig deeper. Connect anything.">
+<meta property="og:description" content="Lead generation and account research for AI assistants. Four read-only tools. Nothing guessed.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-page="home">
+<div id="top"></div>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/site.js"></script>
+
+<main id="main">
+
+<!-- Hero -->
+<section class="hero">
+  <canvas class="dither" data-seed="11" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1 class="h1"><span class="line"><span>Dig deeper.</span></span><span class="line"><span class="accent">Connect anything.</span></span></h1>
+    <p class="hero-sub">Lead generation and account research for your AI assistant. Mudbug finds the companies, reads their own websites, and brings back contacts, tech stack and social profiles. Nothing guessed.</p>
+    <a class="cta" href="pricing.html#buy"><span>Get started</span></a>
+    <div class="works">
+      <span>Built for</span>
+      <span class="chip">Claude</span><span class="chip">ChatGPT</span><span class="chip">Cursor</span><span class="chip">any MCP client</span>
+    </div>
+  </div>
+</section>
+
+<!-- Detection strip -->
+<section class="band strip" aria-label="Technologies Mudbug detects">
+  <div class="wrap">
+    <div class="strip-label">Detects 86 <br>technologies</div>
+    <div class="marquee">
+      <div class="marquee-track">
+        <span>WordPress</span><span>Shopify</span><span>HubSpot</span><span>Meta Pixel</span><span>Webflow</span><span>Google Tag Manager</span><span>Salesforce</span><span>Intercom</span><span>Klaviyo</span><span>WooCommerce</span><span>Stripe</span><span>Squarespace</span><span>LinkedIn Insight Tag</span><span>Cloudflare</span><span>Calendly</span><span>Marketo</span><span>Next.js</span><span>Zendesk</span><span>Mailchimp</span><span>TikTok Pixel</span><span>Drift</span><span>Wix</span><span>Segment</span><span>BigCommerce</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- What it can do -->
+<section class="band" id="can-do">
+  <div class="wrap sec">
+    <div class="head rv">
+      <h2 class="h2">What Mudbug can do.</h2>
+      <p class="lead">Four jobs a sales team does by hand, done by the assistant you already use.</p>
+    </div>
+    <div class="cards">
+
+      <article class="card rv">
+        <h3 class="h3">Build a lead list</h3>
+        <p>Describe the companies you want. Mudbug searches the live web and returns the businesses themselves, not the directories that list them.</p>
+        <div class="win" aria-hidden="true">
+          <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-url">mudbug_find_businesses</span><span class="pill">12 found</span></div>
+          <div class="win-body">
+            <div class="m-query"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="6" r="4"/><path d="m9.5 9.5 3 3"/></svg>commercial roofing contractor &middot; Austin, TX</div>
+            <ul class="m-list">
+              <li><b>Acme Roofing</b><span class="src">acme-roofing.example</span><p>Family-owned commercial roofing contractor.</p></li>
+              <li><b>Lone Star Roof Co.</b><span class="src">lonestar-roof.example</span><p>Flat and metal roofs for warehouses and retail.</p></li>
+              <li><b>Hill Country Roofing</b><span class="src">hillcountry-roofing.example</span><p>Re-roofing and repair for commercial property.</p></li>
+            </ul>
+            <div class="m-skip">skipped_sources: 6 directories, 2 listicles</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card rv">
+        <h3 class="h3">Enrich in batches</h3>
+        <p>Hand over up to 25 websites and get one row for each: emails, phones, social profiles and the tools they run.</p>
+        <div class="win" aria-hidden="true">
+          <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-url">mudbug_batch_enrich</span><span class="pill">25 requested</span></div>
+          <div class="win-body">
+            <table class="m-table">
+              <thead><tr><th>Website</th><th>Email</th><th class="hide-s">Phone</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>acme-roofing.example</td><td>sales@acme-roofing&hellip;</td><td class="hide-s">+1 512 555 0100</td><td><span class="st st-ok">ok</span></td></tr>
+                <tr><td>lonestar-roof.example</td><td>info@lonestar-roof&hellip;</td><td class="hide-s">+1 512 555 0142</td><td><span class="st st-ok">ok</span></td></tr>
+                <tr><td>bluebonnet-roof.example</td><td class="dim">&mdash;</td><td class="hide-s dim">&mdash;</td><td><span class="st st-no">blocked</span></td></tr>
+                <tr><td>hillcountry-roofing.example</td><td>office@hillcountry&hellip;</td><td class="hide-s">+1 512 555 0187</td><td><span class="st st-ok">ok</span></td></tr>
+                <tr><td>capitol-roofing.example</td><td>hello@capitol-roof&hellip;</td><td class="hide-s">+1 512 555 0119</td><td><span class="st st-ok">ok</span></td></tr>
+                <tr><td>violet-crown.example</td><td class="dim">&mdash;</td><td class="hide-s dim">&mdash;</td><td><span class="st st-no">captcha</span></td></tr>
+              </tbody>
+            </table>
+            <div class="m-float"><b>22 of 25 sites read</b><span>3 reported as unreadable, with the reason for each.</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card rv">
+        <h3 class="h3">Dig into one account</h3>
+        <p>Up to ten pages of a company's site, reduced to one profile, with the source page beside every email and phone number.</p>
+        <div class="win" aria-hidden="true">
+          <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-url">mudbug_dig_company</span><span class="pill">read 4 pages</span></div>
+          <div class="win-body">
+            <div class="m-prof-h"><span class="m-ava">A</span><span><b>Acme Roofing</b><span>Family-owned commercial roofing contractor.</span></span></div>
+            <ul class="m-rows">
+              <li><span>sales@acme-roofing.example</span><span class="src">role &middot; /</span></li>
+              <li><span>jane.doe@acme-roofing.example</span><span class="src">person &middot; /contact</span></li>
+              <li><span>+1 512 555 0100</span><span class="src">/</span></li>
+            </ul>
+            <div class="m-sig"><span class="sig">Careers page</span><span class="sig">Runs paid ads</span><span class="sig">Customer stories</span><span class="sig no">No live chat seen</span><span class="sig no">Not selling online</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card rv">
+        <h3 class="h3">Read the tech stack</h3>
+        <p>See the CMS, analytics, ad pixels, chat and CRM a site runs, with the evidence behind each detection.</p>
+        <div class="win" aria-hidden="true">
+          <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-url">mudbug_check_tech_and_socials</span><span class="pill">4 detected</span></div>
+          <div class="win-body">
+            <ul class="m-tech">
+              <li><b>WordPress</b><span class="cat">cms</span><span class="src">&lt;meta name="generator" content="wordpress 6.5"&gt;</span></li>
+              <li><b>Meta Pixel</b><span class="cat">ads</span><span class="src">page source contains fbq('init'</span></li>
+              <li><b>Google Tag Manager</b><span class="cat">analytics</span><span class="src">page source contains googletagmanager.com/gtm.js</span></li>
+              <li><b>Cloudflare</b><span class="cat">hosting</span><span class="src">response header cf-ray</span></li>
+            </ul>
+            <div class="m-sig"><span class="sig">linkedin.com/company/acme-roofing</span><span class="sig">facebook.com/acmeroofing</span></div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+    <p class="after-cards rv"><span>Four tools. Nothing else.</span><a class="tlink" href="#tools">See each tool <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 3 4 4-4 4"/></svg></a></p>
+  </div>
+</section>
+
+<!-- Use it in -->
+<section class="band usewith">
+  <div class="wrap sec">
+    <h2 class="h2 rv">Use it in <u>Claude</u>, <u>ChatGPT</u>, <u>Cursor</u> or any <code>{mcp client}</code>.</h2>
+    <div class="actions rv">
+      <a class="btn" href="pricing.html#buy">Get started</a>
+      <a class="tlink" href="#how">How it works <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 3 4 4-4 4"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- Tools -->
+<section class="band" id="tools">
+  <div class="wrap sec">
+    <h2 class="h2 rv">Four tools. One job.</h2>
+    <div class="tools-grid">
+      <div>
+        <div class="tabs" role="tablist" aria-label="Tools">
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tool="find" data-go="find">Find</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tool="enrich" data-go="enrich">Enrich</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tool="dig" data-go="dig">Dig</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tool="tech" data-go="tech">Tech</button>
+        </div>
+        <p class="tab-desc" aria-live="polite"></p>
+
+        <div class="acc">
+          <div class="acc-item" data-tool="find" id="tool-find">
+            <h3 style="margin:0"><button class="acc-btn" type="button" data-go="find" aria-expanded="false">Find businesses</button></h3>
+            <div class="acc-panel"><div>
+              <p>Live web search that returns the companies themselves. Directories, review sites and top-ten articles are set aside in their own list, and a throttled search engine is reported as an outage, never as "no such businesses".</p>
+              <span class="fn">mudbug_find_businesses</span><br>
+              <a class="tlink" href="pricing.html">See the price <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 3 4 4-4 4"/></svg></a>
+            </div></div>
+          </div>
+          <div class="acc-item" data-tool="enrich" id="tool-enrich">
+            <h3 style="margin:0"><button class="acc-btn" type="button" data-go="enrich" aria-expanded="false">Batch enrich</button></h3>
+            <div class="acc-panel"><div>
+              <p>Up to 25 websites in one call. Each comes back as a compact row: name, description, up to five emails, up to three phone numbers, social profiles and technology names.</p>
+              <span class="fn">mudbug_batch_enrich</span><br>
+              <a class="tlink" href="pricing.html">See the price <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 3 4 4-4 4"/></svg></a>
+            </div></div>
+          </div>
+          <div class="acc-item" data-tool="dig" id="tool-dig">
+            <h3 style="margin:0"><button class="acc-btn" type="button" data-go="dig" aria-expanded="false">Dig company</button></h3>
+            <div class="acc-panel"><div>
+              <p>A full account profile from up to ten pages: emails marked role or person, phone numbers, postal addresses, technologies with evidence, buying signals, and an excerpt of every page read.</p>
+              <span class="fn">mudbug_dig_company</span><br>
+              <a class="tlink" href="pricing.html">See the price <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 3 4 4-4 4"/></svg></a>
+            </div></div>
+          </div>
+          <div class="acc-item" data-tool="tech" id="tool-tech">
+            <h3 style="margin:0"><button class="acc-btn" type="button" data-go="tech" aria-expanded="false">Check tech and socials</button></h3>
+            <div class="acc-panel"><div>
+              <p>One fast pass over a homepage: CMS, e-commerce, analytics, marketing automation, CRM, chat, ad pixels, payments and hosting, with the evidence for each, plus the company's official social profiles.</p>
+              <span class="fn">mudbug_check_tech_and_socials</span><br>
+              <a class="tlink" href="pricing.html">See the price <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 3 4 4-4 4"/></svg></a>
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" aria-hidden="true">
+        <canvas class="dither" data-tone="dark" data-seed="23" data-density="1.2"></canvas>
+
+        <div class="chat" data-tool="find"><div class="win">
+          <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span></div>
+          <div class="win-body">
+            <div class="bubble">Find commercial roofers in Austin, TX.</div>
+            <div class="who">Your assistant</div>
+            <div class="call">
+              <div class="call-h"><svg viewBox="0 0 13 14" shape-rendering="crispEdges"><path fill="#e0321c" d="M0 0h2v1h-2zM11 0h2v1h-2zM0 1h3v1h-3zM10 1h3v1h-3zM0 2h1v1h-1zM2 2h2v1h-2zM9 2h2v1h-2zM12 2h1v1h-1zM1 3h3v1h-3zM9 3h3v1h-3zM2 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM10 4h1v1h-1zM2 5h2v1h-2zM5 5h3v1h-3zM9 5h2v1h-2zM4 6h5v1h-5zM1 7h2v1h-2zM4 7h5v1h-5zM10 7h2v1h-2zM4 8h5v1h-5zM1 9h2v1h-2zM4 9h5v1h-5zM10 9h2v1h-2zM4 10h5v1h-5zM5 11h3v1h-3zM4 12h5v1h-5zM3 13h2v1h-2zM6 13h1v1h-1zM8 13h2v1h-2z"/></svg><b>Mudbug</b><code>find_businesses</code></div>
+              <ul>
+                <li>Acme Roofing <span class="src">acme-roofing.example</span><small>Family-owned commercial roofing contractor.</small></li>
+                <li>Lone Star Roof Co. <span class="src">lonestar-roof.example</span><small>Flat and metal roofs for warehouses and retail.</small></li>
+                <li>Hill Country Roofing <span class="src">hillcountry-roofing.example</span><small>Re-roofing and repair for commercial property.</small></li>
+                <li>+ 9 more businesses <span class="src">8 sources skipped</span></li>
+              </ul>
+            </div>
+            <p class="answer">I found 12 roofers with their own websites. These are search candidates, so I can verify each one next. Want me to enrich them?</p>
+          </div>
+        </div></div>
+
+        <div class="chat" data-tool="enrich"><div class="win">
+          <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span></div>
+          <div class="win-body">
+            <div class="bubble">Enrich those 12 and flag who runs Meta ads.</div>
+            <div class="who">Your assistant</div>
+            <div class="call">
+              <div class="call-h"><svg viewBox="0 0 13 14" shape-rendering="crispEdges"><path fill="#e0321c" d="M0 0h2v1h-2zM11 0h2v1h-2zM0 1h3v1h-3zM10 1h3v1h-3zM0 2h1v1h-1zM2 2h2v1h-2zM9 2h2v1h-2zM12 2h1v1h-1zM1 3h3v1h-3zM9 3h3v1h-3zM2 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM10 4h1v1h-1zM2 5h2v1h-2zM5 5h3v1h-3zM9 5h2v1h-2zM4 6h5v1h-5zM1 7h2v1h-2zM4 7h5v1h-5zM10 7h2v1h-2zM4 8h5v1h-5zM1 9h2v1h-2zM4 9h5v1h-5zM10 9h2v1h-2zM4 10h5v1h-5zM5 11h3v1h-3zM4 12h5v1h-5zM3 13h2v1h-2zM6 13h1v1h-1zM8 13h2v1h-2z"/></svg><b>Mudbug</b><code>batch_enrich &middot; 12 websites</code></div>
+              <ul>
+                <li>acme-roofing.example <span class="st st-ok">ok</span><small>sales@acme-roofing.example &middot; Meta Pixel, WordPress</small></li>
+                <li>lonestar-roof.example <span class="st st-ok">ok</span><small>info@lonestar-roof.example &middot; Wix</small></li>
+                <li>bluebonnet-roof.example <span class="st st-no">blocked</span><small>HTTP 403; the site refuses automated access</small></li>
+                <li>+ 9 more rows</li>
+              </ul>
+            </div>
+            <p class="answer">11 of the 12 sites were readable, and four of those run a Meta Pixel. One site blocked the request, so I have no details for it.</p>
+          </div>
+        </div></div>
+
+        <div class="chat" data-tool="dig"><div class="win">
+          <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span></div>
+          <div class="win-body">
+            <div class="bubble">Tell me about Acme Roofing before my call.</div>
+            <div class="who">Your assistant</div>
+            <div class="call">
+              <div class="call-h"><svg viewBox="0 0 13 14" shape-rendering="crispEdges"><path fill="#e0321c" d="M0 0h2v1h-2zM11 0h2v1h-2zM0 1h3v1h-3zM10 1h3v1h-3zM0 2h1v1h-1zM2 2h2v1h-2zM9 2h2v1h-2zM12 2h1v1h-1zM1 3h3v1h-3zM9 3h3v1h-3zM2 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM10 4h1v1h-1zM2 5h2v1h-2zM5 5h3v1h-3zM9 5h2v1h-2zM4 6h5v1h-5zM1 7h2v1h-2zM4 7h5v1h-5zM10 7h2v1h-2zM4 8h5v1h-5zM1 9h2v1h-2zM4 9h5v1h-5zM10 9h2v1h-2zM4 10h5v1h-5zM5 11h3v1h-3zM4 12h5v1h-5zM3 13h2v1h-2zM6 13h1v1h-1zM8 13h2v1h-2z"/></svg><b>Mudbug</b><code>dig_company &middot; read 4 pages</code></div>
+              <ul>
+                <li>sales@acme-roofing.example <span class="src">role &middot; /</span></li>
+                <li>jane.doe@acme-roofing.example <span class="src">person &middot; /contact</span></li>
+                <li>+1 512 555 0100 <span class="src">/</span></li>
+                <li>Careers page, paid ads, customer stories<small>No live chat observed</small></li>
+              </ul>
+            </div>
+            <p class="answer">Acme is a family-owned commercial roofer in Austin. They have a careers page and run paid ads, and I saw no live chat on the site.</p>
+          </div>
+        </div></div>
+
+        <div class="chat" data-tool="tech"><div class="win">
+          <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span></div>
+          <div class="win-body">
+            <div class="bubble">What does acme-roofing.example run?</div>
+            <div class="who">Your assistant</div>
+            <div class="call">
+              <div class="call-h"><svg viewBox="0 0 13 14" shape-rendering="crispEdges"><path fill="#e0321c" d="M0 0h2v1h-2zM11 0h2v1h-2zM0 1h3v1h-3zM10 1h3v1h-3zM0 2h1v1h-1zM2 2h2v1h-2zM9 2h2v1h-2zM12 2h1v1h-1zM1 3h3v1h-3zM9 3h3v1h-3zM2 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM10 4h1v1h-1zM2 5h2v1h-2zM5 5h3v1h-3zM9 5h2v1h-2zM4 6h5v1h-5zM1 7h2v1h-2zM4 7h5v1h-5zM10 7h2v1h-2zM4 8h5v1h-5zM1 9h2v1h-2zM4 9h5v1h-5zM10 9h2v1h-2zM4 10h5v1h-5zM5 11h3v1h-3zM4 12h5v1h-5zM3 13h2v1h-2zM6 13h1v1h-1zM8 13h2v1h-2z"/></svg><b>Mudbug</b><code>check_tech_and_socials</code></div>
+              <ul>
+                <li>WordPress <span class="src">cms</span><small>generator meta tag</small></li>
+                <li>Meta Pixel <span class="src">ads</span><small>page source contains fbq('init'</small></li>
+                <li>Google Tag Manager <span class="src">analytics</span><small>gtm.js in page source</small></li>
+                <li>Cloudflare <span class="src">hosting</span><small>cf-ray response header</small></li>
+              </ul>
+            </div>
+            <p class="answer">WordPress behind Cloudflare, with Google Tag Manager and a Meta Pixel. A tag manager can load more tags than I can see, so this list may not be complete.</p>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Honest outcomes -->
+<section class="band" id="outcomes">
+  <div class="wrap sec split">
+    <div class="rv">
+      <p class="eyebrow">Honest outcomes</p>
+      <h2 class="h2 h2-sm">A blocked site is not an empty one.</h2>
+      <p class="lead">A lead tool that reports a block page as "no contact details" gives you wrong answers that look right. Every Mudbug result carries a status and a reason, and your assistant is told to pass both on.</p>
+      <a class="tlink" href="pricing.html">See what you pay for <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 3 4 4-4 4"/></svg></a>
+    </div>
+    <div class="rv">
+      <h3 class="h3 chart-title">Six statuses, on every result</h3>
+      <p class="chart-sub">What your assistant is told about each company.</p>
+      <ul class="statuses">
+        <li class="hl"><code>ok</code><span>The site was read.</span><span class="val">billed</span></li>
+        <li><code>blocked</code><span>The site refuses automated access.</span><span class="val">free</span></li>
+        <li><code>captcha</code><span>A human check is in the way. Mudbug does not solve CAPTCHAs.</span><span class="val">free</span></li>
+        <li><code>needs_login</code><span>The content sits behind a sign-in.</span><span class="val">free</span></li>
+        <li><code>empty_spa</code><span>The page renders no readable text.</span><span class="val">free</span></li>
+        <li><code>error</code><span>Unreachable, not a website, or disallowed by robots.txt.</span><span class="val">free</span></li>
+      </ul>
+      <p class="chart-src">status + reason, returned by all four tools</p>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="band" id="how">
+  <div class="wrap sec">
+    <div class="head rv">
+      <h2 class="h2">Read the site. Report what is there.</h2>
+      <p class="lead">Every dig follows the same three steps, and stops when a site says no.</p>
+    </div>
+    <div class="stage rv" id="dig-demo">
+      <canvas class="dither" data-tone="dark" data-seed="41" data-density="1.1" aria-hidden="true"></canvas>
+      <div class="win">
+        <div class="steps">
+          <button class="step" type="button" data-step="1" data-step-go="1"><i>1</i><span>Preflight</span></button>
+          <button class="step" type="button" data-step="2" data-step-go="2"><i>2</i><span>Read</span></button>
+          <button class="step" type="button" data-step="3" data-step-go="3"><i>3</i><span>Extract</span></button>
+        </div>
+        <div class="urlbar"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="6" cy="6" r="4.5"/><path d="M1.5 6h9M6 1.5c1.6 1.4 1.6 7.6 0 9M6 1.5c-1.6 1.4-1.6 7.6 0 9"/></svg>acme-roofing.example</div>
+        <div class="scene-box">
+          <div class="scene" data-step="1">
+            <div class="kv">
+              <div><div class="k">robots.txt</div><div class="v">Allowed for this path</div></div>
+              <div><div class="k">Response</div><div class="v">200 OK, readable HTML</div></div>
+              <div><div class="k">Protection</div><div class="v">No block page or CAPTCHA</div></div>
+              <div><div class="k">Plan</div><div class="v">Plain fetch; browser only if the page needs JavaScript</div></div>
+            </div>
+          </div>
+          <div class="scene" data-step="2">
+            <ul class="pages">
+              <li><span>/</span><span class="st st-ok">home &middot; ok</span></li>
+              <li><span>/contact</span><span class="st st-ok">contact &middot; ok</span></li>
+              <li><span>/about-us/</span><span class="st st-ok">about &middot; ok</span></li>
+              <li><span>/careers</span><span class="st st-ok">careers &middot; ok</span></li>
+            </ul>
+          </div>
+          <div class="scene" data-step="3">
+            <ul class="found">
+              <li><span>sales@acme-roofing.example</span><span class="src">/</span></li>
+              <li><span>jane.doe@acme-roofing.example</span><span class="src">/contact</span></li>
+              <li><span>+1 512 555 0100</span><span class="src">/</span></li>
+              <li><span>100 Congress Ave, Austin, TX</span><span class="src">structured data</span></li>
+              <li><span>WordPress</span><span class="src">generator tag</span></li>
+              <li><span>Meta Pixel</span><span class="src">fbq('init'</span></li>
+              <li><span>LinkedIn profile</span><span class="src">footer link</span></li>
+              <li><span>Careers page</span><span class="src">/careers</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="win-foot"><span data-foot>Checking robots.txt and how the site responds</span><span data-count>step 1 of 3</span></div>
+      </div>
+    </div>
+    <div class="trio">
+      <div class="rv">
+        <div class="trio-h"><span class="ico"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 3.5h9M2.5 7h9M2.5 10.5h5"/></svg></span><h3 class="h3-sm">Only what is published</h3></div>
+        <p>Results hold what a company puts on its own website. Email addresses are never guessed from name patterns.</p>
+      </div>
+      <div class="rv">
+        <div class="trio-h"><span class="ico"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 8a2.5 2.5 0 0 0 3.5 0l2-2A2.5 2.5 0 0 0 8 2.5l-.8.8M8 6a2.5 2.5 0 0 0-3.5 0l-2 2A2.5 2.5 0 0 0 6 11.5l.8-.8"/></svg></span><h3 class="h3-sm">A source for every contact</h3></div>
+        <p>In a full profile, each email address and phone number carries the URL of the page it was found on.</p>
+      </div>
+      <div class="rv">
+        <div class="trio-h"><span class="ico"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1.5 7s2-4 5.5-4 5.5 4 5.5 4-2 4-5.5 4-5.5-4-5.5-4z"/><circle cx="7" cy="7" r="1.6"/></svg></span><h3 class="h3-sm">Read-only by design</h3></div>
+        <p>Mudbug respects robots.txt. It does not log in, solve CAPTCHAs, submit forms or send messages.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Prompts -->
+<section class="band" id="prompts">
+  <div class="wrap sec">
+    <h2 class="h2 rv">Ask in plain English.<br><span class="ghost">Get a list you can check.</span></h2>
+    <div class="rail" tabindex="0" role="region" aria-label="Example prompts">
+      <article class="pcard">
+        <canvas class="dither" data-tone="faint" data-seed="5" data-density="2" aria-hidden="true"></canvas>
+        <p class="eyebrow">Agency</p>
+        <blockquote>Find 20 dental practices in Phoenix, enrich them, and tell me which ones have no live chat on their site.</blockquote>
+        <footer><b>Find, then enrich</b><code>mudbug_find_businesses &middot; mudbug_batch_enrich</code></footer>
+      </article>
+      <article class="pcard">
+        <canvas class="dither" data-tone="faint" data-seed="9" data-density="2" aria-hidden="true"></canvas>
+        <p class="eyebrow">Founder</p>
+        <blockquote>Here are 25 websites from my trade-show list. Get a contact email and phone for each, and say which ones you could not read.</blockquote>
+        <footer><b>One batch call</b><code>mudbug_batch_enrich</code></footer>
+      </article>
+      <article class="pcard">
+        <canvas class="dither" data-tone="faint" data-seed="14" data-density="2" aria-hidden="true"></canvas>
+        <p class="eyebrow">Account executive</p>
+        <blockquote>Dig into this company before my call tomorrow. What do they sell, are they hiring, and what tools do they run?</blockquote>
+        <footer><b>One full profile</b><code>mudbug_dig_company</code></footer>
+      </article>
+      <article class="pcard">
+        <canvas class="dither" data-tone="faint" data-seed="19" data-density="2" aria-hidden="true"></canvas>
+        <p class="eyebrow">Revenue operations</p>
+        <blockquote>Which of these 15 accounts run HubSpot and a Meta Pixel? Show me the evidence for each.</blockquote>
+        <footer><b>Tech check per site</b><code>mudbug_check_tech_and_socials</code></footer>
+      </article>
+      <article class="pcard">
+        <canvas class="dither" data-tone="faint" data-seed="27" data-density="2" aria-hidden="true"></canvas>
+        <p class="eyebrow">Marketer</p>
+        <blockquote>Find Shopify stores selling pet supplies in Texas and list the ones running TikTok ads.</blockquote>
+        <footer><b>Find, then tech check</b><code>mudbug_find_businesses &middot; mudbug_check_tech_and_socials</code></footer>
+      </article>
+    </div>
+    <div class="rail-foot">
+      <a class="tlink" href="pricing.html">What these cost <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 3 4 4-4 4"/></svg></a>
+      <div class="arrows">
+        <button class="arrow" type="button" data-rail="prev" aria-label="Previous prompts"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 7H2M6 3 2 7l4 4"/></svg></button>
+        <button class="arrow" type="button" data-rail="next" aria-label="More prompts"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing summary -->
+<section class="band" id="pricing">
+  <div class="wrap sec psum">
+    <div class="rv">
+      <h2 class="h2">Pay for what Mudbug reads.</h2>
+      <p class="note">No subscription and no seat fee. Add funds, and each result draws from your balance at the listed price.</p>
+      <div class="actions">
+        <a class="btn" href="pricing.html#buy">Get started</a>
+        <a class="tlink" href="pricing.html">See full pricing <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 3 4 4-4 4"/></svg></a>
+      </div>
+    </div>
+    <div class="rv">
+      <ul class="plist" data-price-list></ul>
+      <noscript><p class="note">Prices are listed on the <a href="pricing.html">pricing page</a> (requires JavaScript).</p></noscript>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="band faq" id="faq">
+  <div class="wrap faq-head"><h2 class="h2 rv">Common questions.</h2></div>
+  <div class="wrap faq-list">
+    <div class="faq-item">
+      <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-1"><span>What is Mudbug?</span><span class="pm" aria-hidden="true"></span></button>
+      <div class="faq-a" id="faq-1"><div><p>Mudbug is a set of four research tools your AI assistant can call. It connects through the Model Context Protocol (MCP), so the assistant can find companies, read their websites and report back inside the conversation you are already having.</p></div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-2"><span>Where does the data come from?</span><span class="pm" aria-hidden="true"></span></button>
+      <div class="faq-a" id="faq-2"><div><p>From the public web, at the moment you ask. Mudbug runs a live search, then reads each company's own website. There is no purchased contact database behind it, and nothing is inferred.</p></div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-3"><span>How is this different from a contact database?</span><span class="pm" aria-hidden="true"></span></button>
+      <div class="faq-a" id="faq-3"><div><p>A database sells you records collected earlier. Mudbug reads the company's site now and shows where each detail came from. It will not have a direct dial for every employee, and it tells you when it could not read a site.</p></div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-4"><span>What does Mudbug not do?</span><span class="pm" aria-hidden="true"></span></button>
+      <div class="faq-a" id="faq-4"><div><p>It does not log in to websites, solve CAPTCHAs, submit forms, send messages or automate social media. If a site refuses automated access, Mudbug says so and stops.</p></div></div>
+    </div>
+    <div class="faq-item" data-prelaunch>
+      <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-5"><span>Can I use the hosted service today?</span><span class="pm" aria-hidden="true"></span></button>
+      <div class="faq-a" id="faq-5"><div><p>Not yet. The hosted service is being prepared for launch. Prices are published so you know what to expect, and checkout opens when the service does.</p></div></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-6"><span>Who makes Mudbug?</span><span class="pm" aria-hidden="true"></span></button>
+      <div class="faq-a" id="faq-6"><div><p>Mudbug is a product of <a href="https://nohm.app" target="_blank" rel="noopener">NOHM</a>.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Closing -->
+<section class="band closer">
+  <canvas class="dither" data-seed="33" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2 class="h1 rv">Stop guessing.<br>Start digging.</h2>
+    <p class="lead rv">Four tools, one job: leads you can check.</p>
+    <a class="cta rv" href="pricing.html#buy"><span>Get started</span></a>
+  </div>
+</section>
+
+</main>
+<div id="footer"></div>
+</body>
+</html>
