@@ -8,7 +8,8 @@
 <meta property="og:title" content="Mudbug pricing">
 <meta property="og:description" content="Pay per result. No subscription. Unreadable sites are free.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/img/og.png">
+<meta property="og:image" content="https://mudbug.io/assets/img/og.png">
+<meta property="og:url" content="https://mudbug.io/pricing.html">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
@@ -20,7 +21,7 @@
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body data-page="pricing">
-<div id="top"></div>
+<div id="top"><noscript><p class="note" style="padding:14px 24px"><a href="index.html">Mudbug</a> &middot; <a href="pricing.html">Pricing</a> &middot; <a href="https://nohm.app">NOHM</a></p></noscript></div>
 <script src="assets/js/config.js"></script>
 <script src="assets/js/site.js"></script>
 
@@ -64,22 +65,22 @@
 <!-- Buy -->
 <section class="band" id="buy">
   <div class="wrap">
-    <div class="sub-h"><h2 class="h3">Add funds</h2><p>One-time top-ups, or start on free funds. No subscription.</p></div>
+    <div class="sub-h"><h2 class="h3">Add funds</h2><p>One-time top-ups<span data-free-credit>, or start on free funds</span>. No subscription.</p></div>
   </div>
   <div class="wrap grid-wrap">
     <div class="notice-box band" data-notice><p class="notice"><b>Checkout opens with the hosted service.</b> Mudbug's hosted service is being prepared for launch, so the buttons below do not take payment yet. Prices are published so you know what to expect.</p></div>
     <div class="pgrid" data-packs style="margin-top:24px"></div>
     <div class="pay-note">
-      <span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.5" y="6" width="9" height="6" rx="1"/><path d="M4.5 6V4.5a2.5 2.5 0 0 1 5 0V6"/></svg>Card payments are handled by Stripe. Mudbug never sees your card number.</span>
+      <span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2.5" y="6" width="9" height="6" rx="1"/><path d="M4.5 6V4.5a2.5 2.5 0 0 1 5 0V6"/></svg>Payments are handled by Stripe. Mudbug never sees your card or bank details.</span>
       <span data-when-live hidden>Stripe emails a receipt for every top-up.</span>
     </div>
   </div>
 </section>
 
-<!-- Pick your path -->
+<!-- Two ways to pay -->
 <section class="band path" id="paths">
   <div class="wrap">
-    <div class="sub-h"><h2 class="h3">Pick your path</h2></div>
+    <div class="sub-h"><h2 class="h3">Two ways to pay</h2></div>
   </div>
   <div class="wrap grid-wrap">
     <div class="pgrid c2">
@@ -90,7 +91,7 @@
           <li>All four tools, one balance</li>
           <li data-free-credit>{credit} of free funds to start, once</li>
           <li>Unreadable sites are free</li>
-          <li>No subscription and no seat fee</li>
+          <li>Nothing recurring, nothing per user</li>
           <li>A daily spending cap you control</li>
         </ul>
         <a class="btn" href="#buy">Add funds</a>
@@ -100,11 +101,11 @@
         <p class="pcell-desc">For teams and agencies that expect to spend $500 a month or more. Tell us what you run and we will set it up with you.</p>
         <ul class="ticks">
           <li>Funds added by invoice instead of card</li>
-          <li>Higher limits and daily cap, set to your workload</li>
+          <li>Higher limits and daily cap, sized for your volume</li>
           <li>One invoice for your accounts team</li>
           <li>The same prices as everyone else</li>
         </ul>
-        <a class="btn btn-line" href="https://nohm.app" data-contact>Talk to us</a>
+        <a class="btn btn-line" href="https://nohm.app/support" data-contact>Talk to us</a>
       </div>
     </div>
   </div>
@@ -135,7 +136,7 @@
   <canvas class="dither" data-seed="52" aria-hidden="true"></canvas>
   <div class="wrap">
     <h2 class="h1">Pay per lead,<br>not per seat.</h2>
-    <p class="lead">Start on free funds and see what a list costs.</p>
+    <p class="lead" data-free-credit>Start on free funds and see what a list costs.</p>
     <a class="cta" href="#buy"><span>Add funds</span></a>
   </div>
 </section>

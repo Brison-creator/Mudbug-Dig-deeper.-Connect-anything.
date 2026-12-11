@@ -7,7 +7,8 @@
  *      (To make a new one: Stripe Dashboard > Payment Links, one-time payment, and set
  *      "After payment" to redirect to  <your site>/thanks.html )
  *   2. In Stripe, Settings > Business > Customer emails, turn on "Successful payments"
- *      so every buyer gets a receipt.
+ *      so every buyer gets a receipt. (Needs support contact details under
+ *      Settings > Business > Public details; test payments send no receipt.)
  *   3. Flip the master switch below to true.
  *   Leave the switch off until the hosted Mudbug service can deliver what people pay for.
  */
@@ -25,7 +26,7 @@ window.MUDBUG = {
   /* Optional. A sign-up form URL (Tally, Google Forms, ...). Shown on the buttons while checkout is off. */
   waitlistUrl: "",
 
-  /* Optional contact address for "Contact" and "Talk to us". Leave "" to send people to the NOHM site. */
+  /* Optional contact address for "Contact" and "Talk to us". Leave "" to send people to the NOHM support page. */
   contactEmail: "",
 
   links: {
@@ -88,9 +89,10 @@ window.MUDBUG = {
       fn: "mudbug_dig_company",
       chips: ["Up to 8 pages", "Source links", "Site signals"],
       price: 0.15,
+      smallPrice: 0.03,
       unit: "per profile",
       desc: "A full account profile from up to 8 pages: contacts with source links, addresses, tech stack, and signals such as a careers page.",
-      note: "Charged when 3 or more pages were read. A small site with only 1 or 2 readable pages is $0.03."
+      note: "Charged when 3 or more pages were read. A small site with only 1 or 2 readable pages is {digSmall}."
     },
     {
       id: "tech",
@@ -124,23 +126,26 @@ window.MUDBUG = {
     note: "An illustration at the prices above, not a promise. How many sites publish an email or phone varies by industry."
   },
 
-  /* Pricing questions. Plain text; shown on the pricing page. */
+  /* Pricing questions. Plain text; shown on the pricing page.
+     In answers, {packs}, {dig}, {digSmall} and {free} are filled in from the numbers above.
+     An entry marked freeOnly is left out when freeTrial.amount is 0. */
   faq: [
     {
       q: "Is there a subscription?",
-      a: "No. You add $25, $50 or $100 to a prepaid balance and spend it at the listed prices. There is no monthly fee and no seat fee."
+      a: "No. You add {packs} to a prepaid balance and spend it at the listed prices. There is no monthly fee and no seat fee."
     },
     {
       q: "What am I charged for?",
-      a: "Only results that came back usable. A search is charged when it returns at least one company. A tech check is charged when the homepage was read. An enriched company is charged only when the row has an email or a phone number. A full profile is $0.15 when 3 or more pages were read, and $0.03 for a small site with 1 or 2. Blocked, captcha, login-wall and error results are free."
+      a: "Only results that came back usable. A search is charged when it returns at least one company. A tech check is charged when the homepage was read. An enriched company is charged only when the row has an email or a phone number. A full profile is {dig} when 3 or more pages were read, and {digSmall} for a small site with 1 or 2. Blocked, captcha, login-wall and error results are free."
     },
     {
       q: "Is this a contact database?",
       a: "No. Mudbug reads each company's own public website at the moment you ask. You get what the company publishes: often role addresses such as info@ or sales@, main phone numbers, social links, technologies, and plain facts such as whether there is a pricing or careers page. There are no direct-dial numbers, no LinkedIn data and no guessed addresses, and emails are not checked for deliverability."
     },
     {
+      freeOnly: true,
       q: "What do I get for free?",
-      a: "$3 of free funds, once, with no card. It ends when the $3 is spent, after 100 company lookups or 10 searches (counted whether or not they worked), or after 60 days, whichever comes first. It does not renew."
+      a: "{free} of free funds, once, with no card. It ends when the {free} is spent, after 100 company lookups or 10 searches (counted whether or not they worked), or after 60 days, whichever comes first. It does not renew."
     },
     {
       q: "Can an AI assistant run up a big bill?",
@@ -151,16 +156,16 @@ window.MUDBUG = {
       a: "Mudbug does the searching and reading and adds no AI charge of its own. Your assistant still has to read the results, so a long result such as a full company profile counts toward your own Claude or ChatGPT usage."
     },
     {
-      q: "What happens when my balance runs out?",
+      q: "What if I spend the whole balance?",
       a: "The tools stop and tell your assistant the balance is empty. A batch runs as many companies as the balance covers and says so. Nothing is charged automatically."
     },
     {
       q: "Can I get a refund?",
-      a: "Unused funds from a top-up can be refunded to the original card within 30 days, less the card-processing fee, once per account. Used funds and free funds are not refundable. If we charge you in error, we put it back."
+      a: "Unused funds from a top-up can be refunded to the original payment method within 30 days, less the payment-processing fee, once per account. Used funds and free funds are not refundable. If we charge you in error, we put it back."
     },
     {
       q: "How do I pay, and can my team share?",
-      a: "By card, through Stripe. Mudbug never sees your card number. One account has one balance. Teams that expect to spend $500 a month or more can ask for invoicing and higher limits."
+      a: "Through Stripe, by card or another method Stripe offers at checkout. Mudbug never sees your card number. One account has one balance. Teams that expect to spend $500 a month or more can ask for invoicing and higher limits."
     }
   ]
 };

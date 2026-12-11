@@ -32,7 +32,7 @@ Top-ups are one-time payments of $25, $50 and $100. New accounts get $3 of free 
 
 ## Changing prices
 
-Open `assets/js/config.js`. Each tool has a `price`, and each top-up has an `amount`. Change the number and save. The home page summary, the pricing grid, the "covers up to N companies" lines and the worked example are all calculated from those numbers, so they cannot drift apart. If you change a top-up amount, make a matching Payment Link in Stripe and paste it in.
+Open `assets/js/config.js`. Each tool has a `price`, and each top-up has an `amount`. Change the number and save. The home page summary, the pricing grid, the "covers up to N companies" lines and the worked example are all calculated from those numbers, so they cannot drift apart. The pricing FAQ and the Dig company note use the same numbers through {packs}, {dig}, {digSmall} and {free}. The small-site price is `smallPrice` on the Dig tool. If you change a top-up amount, make a matching Payment Link in Stripe and paste it in.
 
 ## Turning payments on
 
@@ -48,10 +48,11 @@ The Stripe side is already set up in the NOHM LLC account: one product, "Mudbug 
 
 To switch on:
 
-1. In Stripe, open **Settings > Business > Customer emails** and turn on **Successful payments**, so every buyer gets a receipt.
-2. Set `checkoutLive: true` in `assets/js/config.js`.
+1. In Stripe, open **Settings > Business > Customer emails** and turn on **Successful payments**, so every buyer gets a receipt. Stripe only sends these if **Settings > Business > Public details** has your support contact details filled in, and only for real payments; test payments never send a receipt.
+2. Set `contactEmail` in `assets/js/config.js` to a monitored address, so the "Contact us" link on `thanks.html` opens an email.
+3. Set `checkoutLive: true` in `assets/js/config.js`.
 
-A button only goes live if its link is an `https` Stripe address; anything else is ignored and the button stays off.
+A button only goes live if its link is a live `https://buy.stripe.com/...` Payment Link (test-mode links are ignored); anything else is ignored and the button stays off. If no link is usable, the whole site stays in its pre-launch wording even with the switch on.
 
 Things to know about the links:
 
@@ -62,7 +63,7 @@ Things to know about the links:
 
 Two things a static site cannot do by itself, which the hosted service has to handle:
 
-- **Crediting the customer.** Stripe confirms payment to a server through its `checkout.session.completed` webhook. That server adds the funds to the customer's balance. The thank-you page alone is not proof of payment.
+- **Crediting the customer.** Stripe confirms payment to a server through its `checkout.session.completed` webhook. That server adds the funds to the customer's balance only when the session's `payment_status` is `paid`. If bank or other delayed payment methods stay enabled on the links, it must also handle `checkout.session.async_payment_succeeded` (credit then) and `checkout.session.async_payment_failed` (do not credit). The thank-you page alone is not proof of payment.
 - **Metering.** Deducting from the balance per tool result happens in the Mudbug service, not here.
 
 ## Preview on your own computer
@@ -84,7 +85,7 @@ Any static host works. On GitHub Pages: repository **Settings > Pages > Deploy f
 - **The hosted service.** The site only publishes prices. Taking payments needs the hosted Mudbug service: sign-in, a balance per account, a Stripe webhook that credits top-ups, and metering per result.
 - **Search provider terms.** Check that the web search provider's terms allow a paid product built on its results, and get it in writing if they are unclear.
 - **Tax, refunds and expiry.** Confirm with an accountant where top-ups are taxable, and settle the refund and expiry wording in the pricing FAQ (`faq` in `config.js`) before the first sale.
-- **Contact address.** `contactEmail` in `config.js` is empty, so "Contact" and "Talk to us" go to nohm.app. Add an address to make them open an email instead.
+- **Contact address.** `contactEmail` in `config.js` is empty, so "Contact" and "Talk to us" go to the NOHM support page. Add an address to make them open an email instead.
 - **Privacy and terms.** The footer links to NOHM's privacy and terms pages. Check that they cover Mudbug, or point `links.privacy` and `links.terms` at Mudbug's own.
 - **Waitlist.** To collect interest before launch, put a form link in `waitlistUrl`; the pay buttons then read "Join the waitlist".
 - **Sample data.** Every company, email address and phone number shown in the page mock-ups is fictional (`.example` domains and 555 numbers).

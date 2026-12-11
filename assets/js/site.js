@@ -8,7 +8,9 @@
   var doc = document;
   var root = doc.documentElement;
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var LIVE = CFG.checkoutLive === true;
+  /* live only if the switch is on AND at least one pay route is a usable https link */
+  var LIVE = CFG.checkoutLive === true && (!!safeUrl(CFG.accountUrl || "") || (CFG.packs || []).some(function (p) { return !!payLink(p); }));
+  if (CFG.checkoutLive === true && !LIVE && window.console) console.warn("Mudbug: checkoutLive is true but no usable https payment link was found; site left in pre-launch mode.");
   var FREE = (CFG.freeTrial && +CFG.freeTrial.amount) || 0;
   /* announcement: { prelaunch, live } picked by the checkout switch; a flat { text, ... } also works */
   var ANN = (function () {
@@ -28,13 +30,32 @@
   function $$(sel, el) { return Array.prototype.slice.call((el || doc).querySelectorAll(sel)); }
   function money(n) {
     var cur = CFG.currency || "$";
+    n = Number(n);
+    if (!isFinite(n)) return "";
     if (Math.round(n) === n) return cur + n.toLocaleString("en-US");
     var cents = Math.round(n * 1000) / 10;
     return cur + n.toFixed(Math.round(cents) === cents ? 2 : 3);
   }
+  /* a computed amount: always two decimals, three only when there is a fraction of a cent */
+  function amt(n) {
+    n = Math.round(n * 1000) / 1000;
+    var cents = Math.round(n * 1000) / 10;
+    return (CFG.currency || "$") + n.toFixed(Math.round(cents) === cents ? 2 : 3);
+  }
   function tool(id) {
     for (var i = 0; i < TOOLS.length; i++) if (TOOLS[i].id === id) return TOOLS[i];
     return null;
+  }
+  /* {packs}, {dig}, {digSmall} and {free} in config text are filled in from the config numbers */
+  function fill(s) {
+    var dig = tool("dig"), packs = (CFG.packs || []).map(function (p) { return money(+p.amount); });
+    var map = {
+      dig: dig ? money(dig.price) : "",
+      digSmall: dig && dig.smallPrice != null ? money(dig.smallPrice) : "",
+      packs: packs.length > 1 ? packs.slice(0, -1).join(", ") + " or " + packs[packs.length - 1] : packs.join(""),
+      free: money(FREE)
+    };
+    return String(s == null ? "" : s).replace(/\{(dig|digSmall|packs|free)\}/g, function (m, k) { return map[k]; });
   }
   function safeUrl(u, hostTest) {
     try {
@@ -44,10 +65,15 @@
       return p;
     } catch (e) { return null; }
   }
+  /* a pack's Stripe Payment Link, or null unless it is a live https://buy.stripe.com/... link */
+  function payLink(p) {
+    var u = safeUrl((p && p.stripeLink) || "", /^buy\.stripe\.com$/);
+    return u && u.pathname.length > 1 && !/^\/test_/.test(u.pathname) ? u : null;
+  }
   function contactHref() {
     var m = (CFG.contactEmail || "").trim();
     if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)) return "mailto:" + m + "?subject=" + encodeURIComponent("Mudbug");
-    return LINKS.nohm || "https://nohm.app";
+    return "https://nohm.app/support";
   }
   function ext(href) { return /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : ""; }
 
@@ -176,8 +202,8 @@
       var btn = $("button", item);
       var closeT;
       function set(open) { item.classList.toggle("open", open); btn.setAttribute("aria-expanded", open ? "true" : "false"); }
-      item.addEventListener("mouseenter", function () { clearTimeout(closeT); set(true); });
-      item.addEventListener("mouseleave", function () { closeT = setTimeout(function () { set(false); }, 120); });
+      item.addEventListener("pointerenter", function (e) { if (e.pointerType !== "mouse") return; clearTimeout(closeT); set(true); });
+      item.addEventListener("pointerleave", function (e) { if (e.pointerType !== "mouse") return; closeT = setTimeout(function () { set(false); }, 120); });
       btn.addEventListener("click", function (e) {
         /* a mouse click lands just after hover has opened the menu: keep it open. Keyboard and touch toggle. */
         var hoverOpened = e.detail !== 0 && window.matchMedia && window.matchMedia("(hover: hover)").matches;
@@ -291,7 +317,7 @@
           '<div class="price"><b>' + money(t.price) + "</b><span>" + esc(t.unit) + "</span></div>" +
           '<p class="pcell-desc">' + esc(t.desc) + "</p>" +
           '<div class="cellchips">' + (t.chips || []).map(function (c) { return "<span>" + esc(c) + "</span>"; }).join("") + "</div>" +
-          '<p class="pcell-note"><b>' + esc(t.note) + "</b></p>" +
+          '<p class="pcell-note"><b>' + esc(fill(t.note)) + "</b></p>" +
         "</div>";
       }).join("");
     }
@@ -307,8 +333,8 @@
       var anyLive = false;
       packs.innerHTML = (CFG.packs || []).map(function (p) {
         var acct = live ? safeUrl(CFG.accountUrl || "") : null;
-        var u = acct || (live ? safeUrl(p.stripeLink || "", /(^|\.)stripe\.com$/) : null);
-        if (live && !acct && p.stripeLink && !u && window.console) console.warn("Mudbug: stripeLink for " + p.id + " is not a Stripe https link; button left off.");
+        var u = acct || (live ? payLink(p) : null);
+        if (live && !acct && p.stripeLink && !u && window.console) console.warn("Mudbug: stripeLink for " + p.id + " is not a live buy.stripe.com Payment Link; button left off.");
         var btn;
         if (u) {
           anyLive = true;
@@ -320,13 +346,13 @@
           btn = offBtn;
         }
         var buys = [];
-        if (enrich) buys.push("<b>" + Math.floor(p.amount / enrich.price + 1e-9).toLocaleString("en-US") + "</b> companies enriched");
-        if (dig) buys.push("<b>" + Math.floor(p.amount / dig.price + 1e-9).toLocaleString("en-US") + "</b> full profiles");
+        if (enrich && enrich.price > 0) buys.push("<b>" + Math.floor(p.amount / enrich.price + 1e-9).toLocaleString("en-US") + "</b> companies enriched");
+        if (dig && dig.price > 0) buys.push("<b>" + Math.floor(p.amount / dig.price + 1e-9).toLocaleString("en-US") + "</b> full profiles");
         return '<div class="pcell">' +
           '<div class="pcell-top"><h3 class="pcell-name">' + esc(p.label) + "</h3>" + (p.badge ? '<span class="badge">' + esc(p.badge) + "</span>" : "") + "</div>" +
           '<div class="price"><b>' + money(p.amount) + "</b><span>one-time top-up</span></div>" +
           '<p class="pcell-desc">' + esc(p.blurb) + "</p>" +
-          '<p class="pcell-note">Covers up to ' + buys.join(" or ") + "." + (p.note ? " " + esc(p.note) : "") + "</p>" +
+          '<p class="pcell-note">' + (buys.length ? "Covers up to " + buys.join(" or ") + "." : "") + (p.note ? " " + esc(p.note) : "") + "</p>" +
           btn +
         "</div>";
       }).join("");
@@ -358,18 +384,18 @@
         if (l.free) return "<li><span>" + esc(l.label) + '</span><span class="z">' + (CFG.currency || "$") + "0.00</span></li>";
         var t = tool(l.tool); if (!t) return "";
         var sub = Math.round(t.price * l.qty * 1000) / 1000; total += sub;
-        return "<li><span>" + esc(l.label) + " &times; " + money(t.price) + "</span><span>" + (CFG.currency || "$") + sub.toFixed(2) + "</span></li>";
+        return "<li><span>" + esc(l.label) + " &times; " + money(t.price) + "</span><span>" + amt(sub) + "</span></li>";
       }).join("");
       ex.innerHTML = "<h3>" + esc(CFG.example.title) + "</h3><ul>" + rows +
-        '<li class="sum"><span>Total</span><span>' + (CFG.currency || "$") + total.toFixed(2) + "</span></li></ul>" +
+        '<li class="sum"><span>Total</span><span>' + amt(total) + "</span></li></ul>" +
         "<p>" + esc(CFG.example.note || "") + "</p>";
     }
 
     var faq = $("[data-faq]");
     if (faq && CFG.faq) {
-      faq.innerHTML = CFG.faq.map(function (f, i) {
+      faq.innerHTML = CFG.faq.filter(function (f) { return FREE > 0 || !f.freeOnly; }).map(function (f, i) {
         return '<div class="faq-item"><button class="faq-q" type="button" aria-expanded="false" aria-controls="pfaq-' + i + '"><span>' + esc(f.q) +
-          '</span><span class="pm" aria-hidden="true"></span></button><div class="faq-a" id="pfaq-' + i + '"><div><p>' + esc(f.a) + "</p></div></div></div>";
+          '</span><span class="pm" aria-hidden="true"></span></button><div class="faq-a" id="pfaq-' + i + '"><div><p>' + esc(fill(f.a)) + "</p></div></div></div>";
       }).join("");
     }
   }
@@ -422,7 +448,7 @@
       if (n > -1) { stop(); show(n, false); }
     });
     show(0, false);
-    inView(scope, function (v) { visible = v; if (v && auto && !hovering) { show(i, true); tick(); } else clearTimeout(timer); });
+    inView(scope, function (v) { visible = v; if (v && auto && !hovering) { show(i, true); tick(); } else { clearTimeout(timer); untime(); } });
     return { show: function (id) { var n = ids.indexOf(id); if (n > -1) { stop(); show(n, false); } } };
   }
 
@@ -441,10 +467,25 @@
           if (b) b.setAttribute("aria-expanded", on ? "true" : "false");
           if (p) { if (on) p.removeAttribute("inert"); else p.setAttribute("inert", ""); }
         });
-        var src = $('.acc-item[data-tool="' + id + '"] .acc-panel p', scope), fn = $('.acc-item[data-tool="' + id + '"] .fn', scope);
-        if (desc && src) desc.innerHTML = esc(src.textContent) + (fn ? "<code>" + esc(fn.textContent) + "</code>" : "");
+        if (desc) desc.innerHTML = descHtml(id) || desc.innerHTML;
       }
     });
+    /* reserve room for the longest description so auto-advance never moves the content below */
+    function descHtml(id) {
+      var src = $('.acc-item[data-tool="' + id + '"] .acc-panel p', scope), fn = $('.acc-item[data-tool="' + id + '"] .fn', scope);
+      return src ? esc(src.textContent) + (fn ? "<code>" + esc(fn.textContent) + "</code>" : "") : "";
+    }
+    function fitDesc() {
+      if (!desc) return;
+      var keep = desc.innerHTML, max = 0;
+      desc.style.minHeight = "0";
+      ids.forEach(function (id) { desc.innerHTML = descHtml(id); max = Math.max(max, desc.offsetHeight); });
+      desc.innerHTML = keep;
+      desc.style.minHeight = max ? max + "px" : "";
+    }
+    fitDesc();
+    window.addEventListener("resize", fitDesc);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitDesc);
     function fromHash() {
       var m = /^#tool-([a-z]+)$/.exec(location.hash);
       if (!m || ids.indexOf(m[1]) < 0) return;
@@ -452,6 +493,8 @@
       setTimeout(function () { scope.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" }); }, 60);
     }
     window.addEventListener("hashchange", fromHash);
+    /* tapping a tool link whose hash is already in the address fires no hashchange */
+    document.addEventListener("click", function (e) { var a = e.target.closest('a[href*="#tool-"]'); if (a && a.hash === location.hash && a.pathname === location.pathname) fromHash(); });
     fromHash();
   }
 
@@ -521,15 +564,10 @@
   buildTop();
   wireTop();
   function ready() {
-    buildFooter();
-    renderPricing();
-    initFaq();
-    initTools();
-    initSteps();
-    initRail();
-    initMarquee();
-    initDither();
-    initReveal();
+    /* one failing step (a mistyped value in config.js, say) must not stop the rest */
+    [buildFooter, renderPricing, initFaq, initTools, initSteps, initRail, initMarquee, initDither, initReveal].forEach(function (fn) {
+      try { fn(); } catch (e) { if (window.console) console.error(e); }
+    });
   }
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", ready);
   else ready();
