@@ -91,4 +91,6 @@ Any static host works. On GitHub Pages: repository **Settings > Pages > Deploy f
 
 ## Fonts
 
+The crawfish logo is in `assets/img/mascot.png` (browser and phone icons are made from it).
+
 Familjen Grotesk, Inter and Geist Mono are bundled in `assets/fonts/` under the SIL Open Font License. Their licence files sit beside them. No fonts, scripts or trackers are loaded from other sites.
