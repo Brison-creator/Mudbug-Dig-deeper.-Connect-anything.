@@ -167,7 +167,7 @@
     mount.outerHTML =
       '<footer class="ftr"><div class="ftr-in">' +
         '<a class="brand" href="./" aria-label="Mudbug home">' + MARK + "<span>Mudbug</span></a>" +
-        '<p class="ftr-tag">Lead research for AI assistants. A product of <a href="' + nohm + '" target="_blank" rel="noopener">NOHM</a>.</p>' +
+        '<p class="ftr-tag">The salesman\'s assistant. A product of <a href="' + nohm + '" target="_blank" rel="noopener">NOHM</a>.</p>' +
         '<div class="ftr-cols">' +
           '<div class="ftr-col"><h2>Product</h2><ul>' +
             li("Tools", "./#tools") + li("How it works", "./#how") + li("Honest outcomes", "./#outcomes") +

@@ -105,6 +105,7 @@ ul, ol { padding: 0; list-style: none; }
 .accent { color: var(--accent); }
 .ghost { color: rgba(0, 0, 0, 0.42); }
 .lead { font-size: 17px; line-height: 28px; color: var(--ink-60); }
+.hero-eyebrow { margin-bottom: 22px; color: var(--accent-ink); }
 .eyebrow { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-50); }
 .muted { color: var(--ink-50); }
 
@@ -351,7 +352,8 @@ html.bar-off .bar { display: none; }
 
 /* ---------- honest outcomes ---------- */
 .split { display: grid; grid-template-columns: minmax(0, 478px) minmax(0, 560px); justify-content: space-between; gap: 64px; align-items: start; }
-.split .eyebrow { margin-bottom: 22px; }
+.split .hero-eyebrow { margin-bottom: 22px; color: var(--accent-ink); }
+.eyebrow { margin-bottom: 22px; }
 .split .lead { margin-top: 24px; }
 .split .tlink { margin-top: 28px; }
 .chart-title { margin-bottom: 4px; }
@@ -404,7 +406,8 @@ html.bar-off .bar { display: none; }
 .rail::-webkit-scrollbar { display: none; }
 .pcard { position: relative; overflow: hidden; flex: none; width: 380px; min-height: 340px; scroll-snap-align: start; background: var(--card); border-radius: 14px; padding: 28px; display: flex; flex-direction: column; }
 .pcard > :not(.dither) { position: relative; }
-.pcard .eyebrow { font-size: 11px; }
+.pcard .hero-eyebrow { margin-bottom: 22px; color: var(--accent-ink); }
+.eyebrow { font-size: 11px; }
 .pcard blockquote { margin: 18px 0 0; font-size: 20px; line-height: 30px; letter-spacing: -0.015em; color: var(--ink-88); }
 .pcard footer { margin-top: auto; padding-top: 24px; font-size: 14px; line-height: 21px; color: var(--ink-60); }
 .pcard footer b { display: block; font-weight: 500; color: var(--ink-88); }

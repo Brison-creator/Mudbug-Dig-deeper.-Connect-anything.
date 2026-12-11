@@ -1,6 +1,6 @@
 # Mudbug website
 
-**Dig deeper. Connect anything.**
+**Dig deeper. Find real leads.** The salesman's assistant.
 
 The marketing and pricing site for Mudbug, the lead-generation and account-research tools for AI assistants. Mudbug is a product of [NOHM](https://nohm.app).
 
