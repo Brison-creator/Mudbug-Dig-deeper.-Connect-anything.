@@ -52,6 +52,9 @@
   function ext(href) { return /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : ""; }
 
   var MARK = '<svg viewBox="0 0 13 14" shape-rendering="crispEdges" aria-hidden="true"><path fill="#e0321c" d="M0 0h2v1h-2zM11 0h2v1h-2zM0 1h3v1h-3zM10 1h3v1h-3zM0 2h1v1h-1zM2 2h2v1h-2zM9 2h2v1h-2zM12 2h1v1h-1zM1 3h3v1h-3zM9 3h3v1h-3zM2 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM10 4h1v1h-1zM2 5h2v1h-2zM5 5h3v1h-3zM9 5h2v1h-2zM4 6h5v1h-5zM1 7h2v1h-2zM4 7h5v1h-5zM10 7h2v1h-2zM4 8h5v1h-5zM1 9h2v1h-2zM4 9h5v1h-5zM10 9h2v1h-2zM4 10h5v1h-5zM5 11h3v1h-3zM4 12h5v1h-5zM3 13h2v1h-2zM6 13h1v1h-1zM8 13h2v1h-2z"/></svg>';
+  /* pixel icons for the four tools, drawn on the same grid as the mark */
+  var TOOL_ICONS = {"find": "M2 0h5v1h-5zM1 1h1v1h-1zM7 1h1v1h-1zM0 2h1v1h-1zM8 2h1v1h-1zM0 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM8 5h1v1h-1zM0 6h1v1h-1zM8 6h1v1h-1zM1 7h1v1h-1zM7 7h1v1h-1zM2 8h7v1h-7zM8 9h2v1h-2zM9 10h2v1h-2zM10 11h2v1h-2z", "enrich": "M0 1h2v1h-2zM3 1h9v1h-9zM0 2h2v1h-2zM3 2h9v1h-9zM0 5h2v1h-2zM3 5h7v1h-7zM0 6h2v1h-2zM3 6h7v1h-7zM0 9h2v1h-2zM3 9h9v1h-9zM0 10h2v1h-2zM3 10h9v1h-9z", "dig": "M4 0h4v1h-4zM4 1h1v1h-1zM7 1h1v1h-1zM4 2h4v1h-4zM5 3h2v1h-2zM5 4h2v1h-2zM5 5h2v1h-2zM2 6h8v1h-8zM2 7h8v1h-8zM2 8h8v1h-8zM2 9h8v1h-8zM3 10h6v1h-6zM4 11h4v1h-4z", "tech": "M3 0h1v1h-1zM5 0h2v1h-2zM8 0h1v1h-1zM3 1h1v1h-1zM5 1h2v1h-2zM8 1h1v1h-1zM2 2h8v1h-8zM0 3h3v1h-3zM9 3h3v1h-3zM2 4h1v1h-1zM4 4h4v1h-4zM9 4h1v1h-1zM0 5h3v1h-3zM4 5h4v1h-4zM9 5h3v1h-3zM0 6h3v1h-3zM4 6h4v1h-4zM9 6h3v1h-3zM2 7h1v1h-1zM4 7h4v1h-4zM9 7h1v1h-1zM0 8h3v1h-3zM9 8h3v1h-3zM2 9h8v1h-8zM3 10h1v1h-1zM5 10h2v1h-2zM8 10h1v1h-1zM3 11h1v1h-1zM5 11h2v1h-2zM8 11h1v1h-1z"};
+  function ticon(id) { return TOOL_ICONS[id] ? '<svg class="ticon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="' + TOOL_ICONS[id] + '"/></svg>' : ""; }
   var CHEV = '<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg>';
   var NE = '<svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1.5 6.5 6.5 1.5M2.5 1.5h4v4"/></svg>';
   var ARROW = '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg>';
@@ -68,7 +71,7 @@
     if (!showBar) root.classList.add("bar-off");
 
     var toolLinks = TOOLS.map(function (t) {
-      return '<a href="./#tool-' + esc(t.id) + '"><b>' + esc(t.name) + "</b><span>" + esc(t.desc) + "</span></a>";
+      return '<a class="has-icon" href="./#tool-' + esc(t.id) + '">' + ticon(t.id) + "<b>" + esc(t.name) + "</b><span>" + esc(t.desc) + "</span></a>";
     }).join("");
     var c = contactHref();
 
@@ -111,7 +114,7 @@
       '<nav class="mnav" id="mnav" aria-label="Main" hidden>' +
         '<div class="mnav-label">Tools</div>' +
         TOOLS.map(function (t) {
-          return '<a class="row" href="./#tool-' + esc(t.id) + '"><b>' + esc(t.name) + "</b><span>" + esc(t.fn) + "</span></a>";
+          return '<a class="row has-icon" href="./#tool-' + esc(t.id) + '">' + ticon(t.id) + "<b>" + esc(t.name) + "</b><span>" + esc(t.fn) + "</span></a>";
         }).join("") +
         '<div class="mnav-label">Mudbug</div>' +
         '<a class="row" href="./#how"><b>How it works</b></a>' +
@@ -282,6 +285,7 @@
     if (grid) {
       grid.innerHTML = TOOLS.map(function (t) {
         return '<div class="pcell">' +
+          '<div class="pcell-icon">' + ticon(t.id) + "</div>" +
           '<div class="pcell-top"><h3 class="pcell-name">' + esc(t.name) + "</h3></div>" +
           '<div class="pcell-fn">' + esc(t.fn) + "</div>" +
           '<div class="price"><b>' + money(t.price) + "</b><span>" + esc(t.unit) + "</span></div>" +
@@ -426,6 +430,7 @@
     var scope = $("#tools");
     if (!scope) return;
     var ids = $$(".acc-item", scope).map(function (el) { return el.getAttribute("data-tool"); });
+    $$(".acc-item", scope).forEach(function (el) { var b = $(".acc-btn", el); if (b) b.insertAdjacentHTML("afterbegin", ticon(el.getAttribute("data-tool"))); });
     var desc = $(".tab-desc", scope);
     var sw = switcher(scope, {
       ids: ids, attr: "data-tool", trigger: "data-go", interval: 7000,

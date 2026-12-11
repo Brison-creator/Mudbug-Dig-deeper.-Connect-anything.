@@ -488,6 +488,16 @@ html.bar-off .bar { display: none; }
 .pgrid.c2 { grid-template-columns: repeat(2, 1fr); }
 .pcell { padding: 32px var(--pad) 36px; border-left: 1px solid var(--line); display: flex; flex-direction: column; min-width: 0; }
 .pcell:first-child { border-left: 0; }
+.ticon { flex: none; width: 24px; height: 24px; color: var(--accent); }
+.acc-btn .ticon { width: 22px; height: 22px; opacity: 0.45; transition: opacity 0.25s ease; }
+.acc-item.on .acc-btn .ticon { opacity: 1; }
+.pcell-icon { width: 44px; height: 44px; display: grid; place-items: center; background: #f5f5f4; border-radius: 10px; margin-bottom: 18px; }
+.menu a.has-icon, .drop a.has-icon, .nav-item a.has-icon { display: grid; grid-template-columns: 20px 1fr; column-gap: 14px; align-items: start; }
+.nav-item a.has-icon .ticon { width: 18px; height: 18px; grid-row: span 2; margin-top: 2px; }
+.nav-item a.has-icon span { grid-column: 2; }
+.mnav .row.has-icon { display: grid; grid-template-columns: 20px 1fr; column-gap: 12px; align-items: center; }
+.mnav .row.has-icon .ticon { width: 18px; height: 18px; grid-row: span 2; }
+.mnav .row.has-icon span { grid-column: 2; }
 .pcell-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 24px; }
 .pcell-name { font-family: var(--display); font-weight: 500; font-size: 22px; letter-spacing: -0.035em; color: var(--ink-92); }
 .pcell-fn { margin-top: 4px; font-family: var(--mono); font-size: 11px; color: var(--ink-50); overflow-wrap: anywhere; }
