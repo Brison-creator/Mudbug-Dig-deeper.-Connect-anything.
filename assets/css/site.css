@@ -219,12 +219,12 @@ html.bar-off .bar { display: none; }
   mask-image: radial-gradient(ellipse 46% 58% at 50% 50%, transparent 0, transparent 55%, #000 100%);
 }
 .hero .wrap > *, .closer .wrap > * { position: relative; }
-.hero .h1 { font-size: clamp(42px, 8.6vw + 10px, 112px); }
+.hero .h1 { font-size: clamp(42px, 8.6vw + 10px, 112px); line-height: 1; }
 .hero-sub { max-width: 640px; margin-top: 28px; font-size: 20px; line-height: 30px; color: var(--ink-60); }
 .hero .cta { margin-top: 36px; }
 .works { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 10px; font-size: 14px; color: var(--ink-60); }
 .chip { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border: 1px solid rgba(0, 0, 0, 0.1); border-radius: 999px; background: #fff; font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--ink-78); }
-.line { display: block; overflow: hidden; padding-bottom: 0.09em; margin-bottom: -0.09em; }
+.line { display: block; overflow: hidden; padding-bottom: 0.3em; margin-bottom: -0.3em; }
 .line > span { display: block; }
 
 /* ---------- marquee band ---------- */
