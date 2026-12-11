@@ -75,6 +75,8 @@ Then open `http://localhost:8000`.
 
 ## Putting it online
 
+The site's address is **mudbug.io**. The domain is registered in the AWS account (Route 53, auto-renew on) and its DNS points at GitHub Pages; the `CNAME` file in this repo tells GitHub which address to serve.
+
 Any static host works. On GitHub Pages: repository **Settings > Pages > Deploy from a branch**, pick the branch and the `/ (root)` folder. All links in the site are relative, so it works at a custom domain or at `username.github.io/repository/`.
 
 ## Before launch
